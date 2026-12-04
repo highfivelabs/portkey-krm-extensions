@@ -1,0 +1,39 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# A workspace's default guardrails: the input_guardrails and output_guardrails
+# of its defaults object, written by the Workspace's own update and read from
+# the Workspace's own GET (Portkey-AI/openapi at the pinned commit: PUT
+# /admin/workspaces/{workspaceId} takes defaults.input_guardrails and
+# defaults.output_guardrails; portkey_workspace_defaults in
+# portkey-ai/portkey 0.4.0 makes the same two calls). The spec's read schema
+# leaves the two lists out of defaults; the provider reads them there.
+# Deleting the object leaves the defaults as they are.
+terraform:
+- portkey_workspace_defaults
+kind: WorkspaceDefaults
+group: workspace
+shape: settings
+params:
+  workspaceID:
+    type: string
+    placeholder: workspaceId
+fields:
+  input_guardrails:
+    type: array
+    items: {type: string}
+  output_guardrails:
+    type: array
+    items: {type: string}
+envelope: defaults
+bodyEnvelope: defaults
+sample:
+  workspaceID: ws-example
+  input_guardrails: [pg-example-input]
+  output_guardrails: [pg-example-output]
+read:
+  method: GET
+  path: /admin/workspaces/{workspaceId}
+update:
+  method: PUT
+  path: /admin/workspaces/{workspaceId}

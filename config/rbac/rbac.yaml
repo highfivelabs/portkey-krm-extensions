@@ -1,0 +1,194 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# The manager reads Connections in every namespace it reconciles, and
+# Secrets only by name, in the namespace of the object that names them
+# (get; create and update for writeSecretRef): it never lists or watches
+# Secrets. Narrow the binding per namespace if that is too broad.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manager
+  namespace: portkey-krm-extensions-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: portkey-krm-extensions-manager
+rules:
+- apiGroups:
+  - api.portkey.hfl.dev
+  - config.portkey.hfl.dev
+  - guardrail.portkey.hfl.dev
+  - integration.portkey.hfl.dev
+  - mcp.portkey.hfl.dev
+  - organisation.portkey.hfl.dev
+  - prompt.portkey.hfl.dev
+  - provider.portkey.hfl.dev
+  - rate.portkey.hfl.dev
+  - scim.portkey.hfl.dev
+  - secret.portkey.hfl.dev
+  - usage.portkey.hfl.dev
+  - user.portkey.hfl.dev
+  - workspace.portkey.hfl.dev
+  resources:
+  - apikeys
+  - configs
+  - guardrails
+  - integrationmodelaccesses
+  - integrations
+  - integrationworkspaceaccesses
+  - mcpintegrationcapabilitieses
+  - mcpintegrations
+  - mcpintegrationworkspaceaccesses
+  - organisationdefaultses
+  - promptcollections
+  - promptpartials
+  - prompts
+  - providers
+  - ratelimitspolicies
+  - scimworkspacemappings
+  - secretreferences
+  - usagelimitspolicies
+  - userinvites
+  - workspacedefaultses
+  - workspacemembers
+  - workspaces
+  - workspacesecuritysettingses
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - api.portkey.hfl.dev
+  - config.portkey.hfl.dev
+  - guardrail.portkey.hfl.dev
+  - integration.portkey.hfl.dev
+  - mcp.portkey.hfl.dev
+  - organisation.portkey.hfl.dev
+  - prompt.portkey.hfl.dev
+  - provider.portkey.hfl.dev
+  - rate.portkey.hfl.dev
+  - scim.portkey.hfl.dev
+  - secret.portkey.hfl.dev
+  - usage.portkey.hfl.dev
+  - user.portkey.hfl.dev
+  - workspace.portkey.hfl.dev
+  resources:
+  - apikeys/status
+  - configs/status
+  - guardrails/status
+  - integrationmodelaccesses/status
+  - integrations/status
+  - integrationworkspaceaccesses/status
+  - mcpintegrationcapabilitieses/status
+  - mcpintegrations/status
+  - mcpintegrationworkspaceaccesses/status
+  - organisationdefaultses/status
+  - promptcollections/status
+  - promptpartials/status
+  - prompts/status
+  - providers/status
+  - ratelimitspolicies/status
+  - scimworkspacemappings/status
+  - secretreferences/status
+  - usagelimitspolicies/status
+  - userinvites/status
+  - workspacedefaultses/status
+  - workspacemembers/status
+  - workspaces/status
+  - workspacesecuritysettingses/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - api.portkey.hfl.dev
+  - config.portkey.hfl.dev
+  - guardrail.portkey.hfl.dev
+  - integration.portkey.hfl.dev
+  - mcp.portkey.hfl.dev
+  - organisation.portkey.hfl.dev
+  - prompt.portkey.hfl.dev
+  - provider.portkey.hfl.dev
+  - rate.portkey.hfl.dev
+  - scim.portkey.hfl.dev
+  - secret.portkey.hfl.dev
+  - usage.portkey.hfl.dev
+  - user.portkey.hfl.dev
+  - workspace.portkey.hfl.dev
+  resources:
+  - apikeys/finalizers
+  - configs/finalizers
+  - guardrails/finalizers
+  - integrationmodelaccesses/finalizers
+  - integrations/finalizers
+  - integrationworkspaceaccesses/finalizers
+  - mcpintegrationcapabilitieses/finalizers
+  - mcpintegrations/finalizers
+  - mcpintegrationworkspaceaccesses/finalizers
+  - organisationdefaultses/finalizers
+  - promptcollections/finalizers
+  - promptpartials/finalizers
+  - prompts/finalizers
+  - providers/finalizers
+  - ratelimitspolicies/finalizers
+  - scimworkspacemappings/finalizers
+  - secretreferences/finalizers
+  - usagelimitspolicies/finalizers
+  - userinvites/finalizers
+  - workspacedefaultses/finalizers
+  - workspacemembers/finalizers
+  - workspaces/finalizers
+  - workspacesecuritysettingses/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - core.portkey.hfl.dev
+  resources:
+  - connections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+  - create
+  - update
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: portkey-krm-extensions-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: portkey-krm-extensions-manager
+subjects:
+- kind: ServiceAccount
+  name: manager
+  namespace: portkey-krm-extensions-system

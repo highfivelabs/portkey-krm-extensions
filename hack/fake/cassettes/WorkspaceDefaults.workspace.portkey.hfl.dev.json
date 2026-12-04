@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"defaults\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"defaults\":{}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/workspaces/ws-example",
+      "body": "{\"defaults\":{\"input_guardrails\":[\"pg-example-input\"],\"output_guardrails\":[\"pg-example-output\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"defaults\":{\"input_guardrails\":[\"pg-example-input\"],\"output_guardrails\":[\"pg-example-output\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"defaults\":{\"input_guardrails\":[\"pg-example-input\"],\"output_guardrails\":[\"pg-example-output\"]}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/workspaces/ws-example",
+      "body": "{\"defaults\":{}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"defaults\":{\"input_guardrails\":[\"pg-example-input\"],\"output_guardrails\":[\"pg-example-output\"]}}\n"
+    }
+  ]
+}

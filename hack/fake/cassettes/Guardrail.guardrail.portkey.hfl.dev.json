@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/guardrails",
+      "body": "{\"name\":\"Content Safety Check\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"Content Safety Check\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"Content Safety Check\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"Content Safety Check\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/270000003",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"changed-name\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"changed-name\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/270000003",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"hfl-live-drift\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"hfl-live-drift\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/270000003",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"changed-name\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000003,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"mcp_server_mappings\":[],\"name\":\"changed-name\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"slug\":\"example-slug\",\"status\":\"active\",\"updated_by\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/guardrails/270000003",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/270000003",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

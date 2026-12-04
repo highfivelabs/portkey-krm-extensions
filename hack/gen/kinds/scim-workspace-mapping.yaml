@@ -1,0 +1,55 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# A SCIM group's mapping to a workspace (Portkey-AI/openapi at the pinned
+# commit: POST /scim/workspaces makes it, GET /scim/workspaces lists them in
+# mappings, DELETE /scim/workspaces/{scimWorkspaceGroupId} removes it; there is
+# no GET of one and no update). Written by hand because the spec's create body
+# pairs its properties with a oneOf of required fields only (scim_group_id or
+# scim_group_name), which the generator takes for a free-form body. Field
+# descriptions are the spec's.
+terraform:
+- portkey_scim_workspace_mapping
+kind: ScimWorkspaceMapping
+group: scim
+shape: crud
+fields:
+  workspace_id:
+    type: string
+    description: ID or slug (ws_ prefix) of the workspace to map the SCIM group to.
+  role:
+    type: string
+    enum: [admin, member, manager]
+    description: Role assigned to group members in the workspace.
+  scim_group_id:
+    type: string
+    description: ID of an existing SCIM group. Required if scim_group_name is not provided.
+  scim_group_name:
+    type: string
+    description: >-
+      Display name for the SCIM group. If the group doesn't exist, it will be
+      created. Required if scim_group_id is not provided. Must not match the
+      pattern-based auto-provisioning format (e.g. ws-name-role-admin).
+required:
+- workspace_id
+- role
+# The list answers the group's name as scim_group.
+writeOnly:
+- scim_group_name
+id: id
+sample:
+  workspace_id: ws-example
+  role: member
+  scim_group_name: Example Team
+create:
+  method: POST
+  path: /scim/workspaces
+read:
+  method: GET
+  path: /scim/workspaces
+  find:
+    list: mappings
+    field: id
+delete:
+  method: DELETE
+  path: /scim/workspaces/{id}
