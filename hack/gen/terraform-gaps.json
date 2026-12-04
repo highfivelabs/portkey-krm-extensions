@@ -1,0 +1,33 @@
+{
+  "portkey-ai/portkey": {
+    "tf_version": "0.4.0",
+    "downloads": 250506,
+    "total": 23,
+    "covered_by_operators": [],
+    "gaps": [
+      "portkey_api_key",
+      "portkey_config",
+      "portkey_guardrail",
+      "portkey_integration",
+      "portkey_integration_model_access",
+      "portkey_integration_workspace_access",
+      "portkey_mcp_integration",
+      "portkey_mcp_integration_capabilities",
+      "portkey_mcp_integration_workspace_access",
+      "portkey_organisation_defaults",
+      "portkey_prompt",
+      "portkey_prompt_collection",
+      "portkey_prompt_partial",
+      "portkey_provider",
+      "portkey_rate_limits_policy",
+      "portkey_scim_workspace_mapping",
+      "portkey_secret_reference",
+      "portkey_usage_limits_policy",
+      "portkey_user_invite",
+      "portkey_workspace",
+      "portkey_workspace_defaults",
+      "portkey_workspace_member",
+      "portkey_workspace_security_settings"
+    ]
+  }
+}

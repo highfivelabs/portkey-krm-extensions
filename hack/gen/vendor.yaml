@@ -1,0 +1,157 @@
+# Inputs to krm-rest-runtime/gen/krmgen.py. The spec is pinned to the commit in its url
+# (Portkey-AI/openapi, MIT); hack/gen/fetch-specs.sh downloads it. overrides: map (Terraform
+# type -> API item path), exclude (Terraform types), excludePaths (API item paths).
+vendor: portkey
+title: Portkey
+groupSuffix: portkey.hfl.dev
+connectionKind: Connection
+credentialKeys:
+- apiKey
+baseURLHelp: 'Portkey Admin API base URL; default https://api.portkey.ai/v1 (a self-hosted control plane: its own URL).'
+terraform:
+  provider: portkey-ai/portkey
+  prefix: portkey
+  gaps: terraform-gaps.json
+createOnlyFromSpec: true
+# Kinds written by hand (hack/gen/kinds/): resources no OpenAPI item pairing finds.
+handwritten: {dir: kinds}
+specs:
+- file: specs/portkey.yaml
+  url: https://raw.githubusercontent.com/Portkey-AI/openapi/1ae9c36ce2eff054d4911857cc923bf25ae458c2/openapi.yaml
+overrides:
+  # Portkey's spec is OpenAI's plus its own control plane. Only the control
+  # plane (the Admin API) holds resources a kind stands for; the gateway's
+  # inference and data-plane paths, analytics and logs are left out.
+  excludePathPrefixes:
+  - /chat/
+  - /messages
+  - /realtime
+  - /completions
+  - /images/
+  - /embeddings
+  - /rerank
+  - /ocr
+  - /audio/
+  - /files
+  - /fine_tuning/
+  - /models
+  - /moderations
+  - /assistants
+  - /responses
+  - /threads
+  - /vector_stores
+  - /batches
+  - /logs
+  - /feedback
+  - /analytics/
+  - /audit-logs
+  - /model-configs/
+  excludePaths:
+  # A SCIM mapping and a workspace member: hand-written kinds (hack/gen/kinds/).
+  - /scim/workspaces/{scimWorkspaceGroupId}
+  - /admin/workspaces/{workspaceId}/users/{userId}
+  # A prompt and a partial: see draftNotes.
+  - /prompts/{promptId}
+  - /prompts/partials/{promptPartialId}
+  - /prompts/{promptId}/completions
+  - /prompts/{promptId}/render
+  # Terraform types whose matching path lacks their words.
+  map:
+    portkey_config: /configs/{slug}
+    portkey_prompt_collection: /collections/{collectionId}
+  creates:
+    # An API key is made on a path naming its type and sub-type
+    # (organisation/service, workspace/service, workspace/user).
+    /api-keys/{id}: /api-keys/{type}/{sub-type}
+  # A path parameter under the name the generator gives its others (it
+  # lowercases a camelCase placeholder).
+  paramFields:
+    /mcp-integrations/{mcpIntegrationId}/capabilities: {mcpIntegrationId: mcpIntegrationID}
+  # A provider lives in a workspace, which every call names.
+  extraFields:
+    # A config without a name and a config is refused (the spec marks
+    # neither required; portkey_config requires both).
+    /configs/{slug}:
+      name: {type: string, required: true}
+      config: {type: object, required: true, x-kubernetes-preserve-unknown-fields: true}
+    /providers/{slug}:
+      workspace_id: {type: string, required: true, description: 'optional, needed when using organisation admin API keys'}
+  # A provider's workspace is named in each call's query, never in an update.
+  createOnly:
+    /providers/{slug}: [workspace_id]
+  # A config is read by the slug its create answers. The spec's read answers
+  # only the config, in data; the API answers the config's fields at the top
+  # (portkey_config reads them there), its name among them. The config itself
+  # may come back as a JSON string, so it is not compared.
+  idFrom:
+    /configs/{slug}: slug
+  readable:
+    /configs/{slug}: [name]
+  # A workspace is deleted only with its name in the body, as a confirmation:
+  # the delete reads it first and sends the name the API has.
+  carry:
+    /admin/workspaces/{workspaceId}: {delete: [name]}
+  # A provider (an AI provider in a workspace) is read, changed and deleted in
+  # the workspace its create named.
+  readQuery:
+    /providers/{slug}: {workspace_id: "{workspace_id}"}
+  updateQuery:
+    /providers/{slug}: {workspace_id: "{workspace_id}"}
+  deleteQuery:
+    /providers/{slug}: {workspace_id: "{workspace_id}"}
+  # Credentials a read answers masked or not at all.
+  writeOnly:
+    /integrations/{slug}: [configurations]
+    /mcp-integrations/{mcpIntegrationId}: [configurations]
+    /secret-references/{secretReferenceId}: [auth_config]
+  # Answered once, by the create.
+  secretOutputs:
+    /api-keys/{id}: [key]
+  # One workspace's (or model's) entry in an integration's access lists, as
+  # the provider writes them: a PUT of a one-element list changes that entry
+  # alone; taking it out disables it.
+  elements:
+    portkey_integration_workspace_access:
+      item: /integrations/{slug}/workspaces
+      key: id
+      list: workspaces
+      patch: workspaces
+      unset: {enabled: false}
+      method: put
+    portkey_mcp_integration_workspace_access:
+      item: /mcp-integrations/{mcpIntegrationId}/workspaces
+      key: id
+      list: workspaces
+      patch: workspaces
+      unset: {enabled: false}
+      method: put
+# What keeps each draft from being a kind (krm-rest-runtime's README, "Draft
+# kinds"); the README's "Not covered" table is generated from these.
+draftNotes:
+  portkey_prompt: >-
+    Changing a prompt's template makes a new version (PUT /prompts/{promptId}),
+    which a read answers only once it is made the default by a second call
+    (PUT /prompts/{promptId}/makeDefault) that names the version's number,
+    found in GET /prompts/{promptId}/versions by the ID the update answered.
+    The runtime has no call after an update whose body takes a value found in
+    another call's answer; without it each sync would make another version.
+  portkey_prompt_partial: >-
+    As portkey_prompt: a changed partial is a new version that must be made
+    the default (PUT /prompts/partials/{promptPartialId}/makeDefault) by its
+    number.
+  portkey_integration_model_access: >-
+    One model in an integration's models (GET and PUT /integrations/{slug}/models,
+    {"models": [{slug, enabled, ...}]}): an element kind, but the generator names
+    the integration's {slug} path parameter and the model's own slug field
+    alike (spec field slug), and overrides.paramFields does not apply to
+    element kinds.
+  portkey_organisation_defaults: >-
+    The organisation's default guardrails are read and written at
+    /v2/admin/organisation/defaults, which the pinned spec does not describe
+    and which is outside the Connection's /v1 base URL.
+  portkey_workspace_security_settings: >-
+    A workspace's security_settings (35 permission flags), written by PUT
+    /admin/workspaces/{workspaceId} and read from its GET, are not in the
+    pinned spec's request or response schemas; the generator's match
+    (/admin/organisation/security-settings/...) is the organisation's, not a
+    workspace's.

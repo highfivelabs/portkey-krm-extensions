@@ -1,0 +1,109 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "body": "{\"workspaces\":[{\"default_provider_slug\":\"example-default-provider-slug\",\"enabled\":true,\"id\":\"example-id\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"example-default-provider-slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"example-default-provider-slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"example-default-provider-slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "body": "{\"workspaces\":[{\"default_provider_slug\":\"changed-default_provider_slug\",\"enabled\":true,\"id\":\"example-id\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"changed-default_provider_slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"changed-default_provider_slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"changed-default_provider_slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "body": "{\"workspaces\":[{\"default_provider_slug\":\"hfl-live-drift\",\"enabled\":true,\"id\":\"example-id\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"hfl-live-drift\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"hfl-live-drift\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "body": "{\"workspaces\":[{\"default_provider_slug\":\"changed-default_provider_slug\",\"enabled\":true,\"id\":\"example-id\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"changed-default_provider_slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"changed-default_provider_slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[{\"default_provider_slug\":\"changed-default_provider_slug\",\"enabled\":true,\"id\":\"example-id\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "body": "{\"workspaces\":[{\"enabled\":false,\"id\":\"example-id\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"workspaces\":[]}\n"
+    }
+  ]
+}

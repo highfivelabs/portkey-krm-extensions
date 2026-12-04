@@ -1,0 +1,1513 @@
+{
+ "provider": "portkey-ai/portkey",
+ "resources": {
+  "portkey_api_key": {
+   "attributes": {
+    "alert_emails": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "allow_config_override": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "config_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "expires_at": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "key": {
+     "computed": true
+    },
+    "key_transition_expires_at": {
+     "computed": true
+    },
+    "last_reset_at": {
+     "computed": true
+    },
+    "metadata": {
+     "optional": true,
+     "type": [
+      "map",
+      "string"
+     ]
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "organisation_id": {
+     "computed": true
+    },
+    "rate_limits": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "type": {
+        "required": true,
+        "type": "string"
+       },
+       "unit": {
+        "required": true,
+        "type": "string"
+       },
+       "value": {
+        "required": true,
+        "type": "number"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "reset_usage": {
+     "optional": true,
+     "type": "bool"
+    },
+    "rotate_transition_period_ms": {
+     "optional": true,
+     "type": "number"
+    },
+    "rotate_trigger": {
+     "optional": true,
+     "type": "string"
+    },
+    "rotation_policy": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "key_transition_period_ms": {
+        "optional": true,
+        "type": "number"
+       },
+       "next_rotation_at": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "rotation_period": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "scopes": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "status": {
+     "computed": true
+    },
+    "sub_type": {
+     "required": true,
+     "type": "string"
+    },
+    "type": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "usage_limits": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "alert_threshold": {
+        "optional": true,
+        "type": "number"
+       },
+       "credit_limit": {
+        "optional": true,
+        "type": "number"
+       },
+       "next_usage_reset_at": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "periodic_reset": {
+        "optional": true,
+        "type": "string"
+       },
+       "periodic_reset_days": {
+        "optional": true,
+        "type": "number"
+       },
+       "type": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "user_id": {
+     "optional": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_config": {
+   "attributes": {
+    "config": {
+     "required": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_default": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "slug": {
+     "computed": true
+    },
+    "status": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "version_id": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_guardrail": {
+   "attributes": {
+    "actions": {
+     "required": true,
+     "type": "string"
+    },
+    "checks": {
+     "required": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "slug": {
+     "computed": true
+    },
+    "status": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "version_id": {
+     "computed": true
+    },
+    "workspace_id": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_integration": {
+   "attributes": {
+    "ai_provider_id": {
+     "required": true,
+     "type": "string"
+    },
+    "allow_all_models": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "configurations": {
+     "optional": true,
+     "sensitive": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "key": {
+     "optional": true,
+     "sensitive": true,
+     "type": "string"
+    },
+    "key_version": {
+     "optional": true,
+     "type": "number"
+    },
+    "key_wo": {
+     "optional": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "secret_mappings": {
+     "nested": {
+      "attributes": {
+       "secret_key": {
+        "optional": true,
+        "type": "string"
+       },
+       "secret_reference_id": {
+        "required": true,
+        "type": "string"
+       },
+       "target_field": {
+        "required": true,
+        "type": "string"
+       },
+       "value_format": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "set"
+     },
+     "optional": true
+    },
+    "slug": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "status": {
+     "computed": true
+    },
+    "type": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_integration_model_access": {
+   "attributes": {
+    "base_model_slug": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "integration_id": {
+     "required": true,
+     "type": "string"
+    },
+    "is_custom": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "is_finetune": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "model_slug": {
+     "required": true,
+     "type": "string"
+    },
+    "pricing_config": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "pay_as_you_go": {
+        "nested": {
+         "attributes": {
+          "cache_read_input_token_price": {
+           "optional": true,
+           "type": "number"
+          },
+          "cache_write_input_token_price": {
+           "optional": true,
+           "type": "number"
+          },
+          "request_token_price": {
+           "optional": true,
+           "type": "number"
+          },
+          "response_token_price": {
+           "optional": true,
+           "type": "number"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "type": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    }
+   }
+  },
+  "portkey_integration_workspace_access": {
+   "attributes": {
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "integration_id": {
+     "required": true,
+     "type": "string"
+    },
+    "rate_limits": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "type": {
+        "required": true,
+        "type": "string"
+       },
+       "unit": {
+        "required": true,
+        "type": "string"
+       },
+       "value": {
+        "required": true,
+        "type": "number"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "usage_limits": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "alert_threshold": {
+        "optional": true,
+        "type": "number"
+       },
+       "credit_limit": {
+        "optional": true,
+        "type": "number"
+       },
+       "periodic_reset": {
+        "optional": true,
+        "type": "string"
+       },
+       "type": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_mcp_integration": {
+   "attributes": {
+    "auth_type": {
+     "required": true,
+     "type": "string"
+    },
+    "configurations": {
+     "optional": true,
+     "sensitive": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "last_updated_at": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "owner_id": {
+     "computed": true
+    },
+    "slug": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "status": {
+     "computed": true
+    },
+    "transport": {
+     "required": true,
+     "type": "string"
+    },
+    "type": {
+     "computed": true
+    },
+    "url": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_mcp_integration_capabilities": {
+   "attributes": {
+    "capabilities": {
+     "nested": {
+      "attributes": {
+       "enabled": {
+        "required": true,
+        "type": "bool"
+       },
+       "name": {
+        "required": true,
+        "type": "string"
+       },
+       "type": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "required": true
+    },
+    "id": {
+     "computed": true
+    },
+    "mcp_integration_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_mcp_integration_workspace_access": {
+   "attributes": {
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "mcp_integration_id": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_organisation_defaults": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "input_guardrails": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "output_guardrails": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    }
+   }
+  },
+  "portkey_prompt": {
+   "attributes": {
+    "collection_id": {
+     "required": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "model": {
+     "required": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "parameters": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "prompt_version": {
+     "computed": true
+    },
+    "prompt_version_id": {
+     "computed": true
+    },
+    "prompt_version_status": {
+     "computed": true
+    },
+    "slug": {
+     "computed": true
+    },
+    "status": {
+     "computed": true
+    },
+    "template": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "version_description": {
+     "optional": true,
+     "type": "string"
+    },
+    "virtual_key": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_prompt_collection": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_default": {
+     "computed": true
+    },
+    "last_updated_at": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "parent_collection_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "slug": {
+     "computed": true
+    },
+    "status": {
+     "computed": true
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_prompt_partial": {
+   "attributes": {
+    "content": {
+     "required": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "prompt_partial_version_id": {
+     "computed": true
+    },
+    "slug": {
+     "computed": true
+    },
+    "status": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "version": {
+     "computed": true
+    },
+    "version_description": {
+     "optional": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_provider": {
+   "attributes": {
+    "ai_provider_id": {
+     "computed": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "integration_id": {
+     "required": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "note": {
+     "optional": true,
+     "type": "string"
+    },
+    "slug": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "status": {
+     "computed": true
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_rate_limits_policy": {
+   "attributes": {
+    "conditions": {
+     "required": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "group_by": {
+     "required": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "optional": true,
+     "type": "string"
+    },
+    "status": {
+     "computed": true
+    },
+    "type": {
+     "required": true,
+     "type": "string"
+    },
+    "unit": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "value": {
+     "required": true,
+     "type": "number"
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_scim_workspace_mapping": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "role": {
+     "required": true,
+     "type": "string"
+    },
+    "scim_group": {
+     "computed": true
+    },
+    "scim_group_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "scim_group_name": {
+     "optional": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_secret_reference": {
+   "attributes": {
+    "allow_all_workspaces": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "allowed_workspaces": {
+     "optional": true,
+     "type": [
+      "set",
+      "string"
+     ]
+    },
+    "auth_version": {
+     "optional": true,
+     "type": "number"
+    },
+    "aws_access_key_auth": {
+     "nested": {
+      "attributes": {
+       "aws_access_key_id": {
+        "optional": true,
+        "sensitive": true,
+        "type": "string"
+       },
+       "aws_access_key_id_wo": {
+        "optional": true,
+        "type": "string"
+       },
+       "aws_region": {
+        "required": true,
+        "type": "string"
+       },
+       "aws_secret_access_key": {
+        "optional": true,
+        "sensitive": true,
+        "type": "string"
+       },
+       "aws_secret_access_key_wo": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "aws_assumed_role_auth": {
+     "nested": {
+      "attributes": {
+       "aws_external_id": {
+        "optional": true,
+        "sensitive": true,
+        "type": "string"
+       },
+       "aws_external_id_wo": {
+        "optional": true,
+        "type": "string"
+       },
+       "aws_region": {
+        "required": true,
+        "type": "string"
+       },
+       "aws_role_arn": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "aws_service_role_auth": {
+     "nested": {
+      "attributes": {
+       "aws_region": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "azure_entra_auth": {
+     "nested": {
+      "attributes": {
+       "azure_entra_client_id": {
+        "required": true,
+        "type": "string"
+       },
+       "azure_entra_client_secret": {
+        "optional": true,
+        "sensitive": true,
+        "type": "string"
+       },
+       "azure_entra_client_secret_wo": {
+        "optional": true,
+        "type": "string"
+       },
+       "azure_entra_tenant_id": {
+        "required": true,
+        "type": "string"
+       },
+       "azure_vault_url": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "azure_managed_auth": {
+     "nested": {
+      "attributes": {
+       "azure_managed_client_id": {
+        "optional": true,
+        "type": "string"
+       },
+       "azure_vault_url": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "created_by": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "manager_type": {
+     "required": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "secret_key": {
+     "optional": true,
+     "type": "string"
+    },
+    "secret_path": {
+     "required": true,
+     "type": "string"
+    },
+    "slug": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "status": {
+     "computed": true
+    },
+    "tags": {
+     "optional": true,
+     "type": [
+      "map",
+      "string"
+     ]
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "vault_approle_auth": {
+     "nested": {
+      "attributes": {
+       "vault_addr": {
+        "required": true,
+        "type": "string"
+       },
+       "vault_namespace": {
+        "optional": true,
+        "type": "string"
+       },
+       "vault_role_id": {
+        "required": true,
+        "type": "string"
+       },
+       "vault_secret_id": {
+        "optional": true,
+        "sensitive": true,
+        "type": "string"
+       },
+       "vault_secret_id_wo": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "vault_kubernetes_auth": {
+     "nested": {
+      "attributes": {
+       "vault_addr": {
+        "required": true,
+        "type": "string"
+       },
+       "vault_namespace": {
+        "optional": true,
+        "type": "string"
+       },
+       "vault_role": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "vault_token_auth": {
+     "nested": {
+      "attributes": {
+       "vault_addr": {
+        "required": true,
+        "type": "string"
+       },
+       "vault_namespace": {
+        "optional": true,
+        "type": "string"
+       },
+       "vault_token": {
+        "optional": true,
+        "sensitive": true,
+        "type": "string"
+       },
+       "vault_token_wo": {
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    }
+   }
+  },
+  "portkey_usage_limits_policy": {
+   "attributes": {
+    "alert_threshold": {
+     "optional": true,
+     "type": "number"
+    },
+    "conditions": {
+     "required": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "credit_limit": {
+     "required": true,
+     "type": "number"
+    },
+    "group_by": {
+     "required": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "optional": true,
+     "type": "string"
+    },
+    "next_usage_reset_at": {
+     "computed": true
+    },
+    "periodic_reset": {
+     "optional": true,
+     "type": "string"
+    },
+    "periodic_reset_days": {
+     "optional": true,
+     "type": "number"
+    },
+    "status": {
+     "computed": true
+    },
+    "type": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_user_invite": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "email": {
+     "required": true,
+     "type": "string"
+    },
+    "expires_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "role": {
+     "required": true,
+     "type": "string"
+    },
+    "scopes": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "status": {
+     "computed": true
+    },
+    "workspaces": {
+     "nested": {
+      "attributes": {
+       "id": {
+        "required": true,
+        "type": "string"
+       },
+       "role": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    }
+   }
+  },
+  "portkey_workspace": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "force_delete": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "icon": {
+     "optional": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "metadata": {
+     "optional": true,
+     "type": [
+      "map",
+      "string"
+     ]
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "rate_limits": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "type": {
+        "required": true,
+        "type": "string"
+       },
+       "unit": {
+        "required": true,
+        "type": "string"
+       },
+       "value": {
+        "required": true,
+        "type": "number"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "usage_limits": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "alert_threshold": {
+        "optional": true,
+        "type": "number"
+       },
+       "credit_limit": {
+        "optional": true,
+        "type": "number"
+       },
+       "periodic_reset": {
+        "optional": true,
+        "type": "string"
+       },
+       "type": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    }
+   }
+  },
+  "portkey_workspace_defaults": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "input_guardrails": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "output_guardrails": {
+     "computed": true,
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_workspace_member": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "role": {
+     "required": true,
+     "type": "string"
+    },
+    "user_id": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "portkey_workspace_security_settings": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "managers_update_ws": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_all_data": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_analytics": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_api_keys": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_configs": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_guardrails": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_log_metadata": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_logs": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_prompts": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_view_virtual_keys": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_api_keys": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_configs": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_guardrails": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_mcp_servers": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_prompts": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_virtual_keys": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_ws_integrations": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_ws_mcp_integrations": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "managers_write_ws_users": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_all_data": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_analytics": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_api_keys": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_configs": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_guardrails": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_log_metadata": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_logs": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_prompts": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_view_virtual_keys": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_write_api_keys": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_write_configs": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_write_guardrails": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_write_prompts": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "members_write_virtual_keys": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "organisation_admins_view_log_metadata": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "organisation_admins_view_logs": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  }
+ },
+ "source": "terraform providers schema -json (terraform 1.5.4); facts only (no descriptions: the provider is MPL-2.0)",
+ "terraform": "1.5.4",
+ "version": "0.4.0"
+}

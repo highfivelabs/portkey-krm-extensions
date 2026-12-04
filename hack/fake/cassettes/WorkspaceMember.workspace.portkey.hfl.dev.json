@@ -1,0 +1,92 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/workspaces/ws-example/users",
+      "body": "{\"users\":[{\"id\":\"example-user-id\",\"role\":\"member\"}]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"id\":\"example-user-id\",\"role\":\"member\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"example-user-id\",\"role\":\"member\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"example-user-id\",\"role\":\"member\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "body": "{\"role\":\"changed-role\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"changed-role\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"changed-role\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "body": "{\"role\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "body": "{\"role\":\"changed-role\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"changed-role\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"role\":\"changed-role\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-example/users/example-user-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

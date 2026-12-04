@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/scim/workspaces",
+      "body": "{\"role\":\"member\",\"scim_group_name\":\"Example Team\",\"workspace_id\":\"ws-example\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"id\":270000013,\"role\":\"member\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mappings\":[{\"id\":270000013,\"role\":\"member\",\"scim_group_name\":\"Example Team\",\"workspace_id\":\"ws-example\"}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/scim/workspaces/270000013",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/scim/workspaces",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mappings\":[]}\n"
+    }
+  ]
+}

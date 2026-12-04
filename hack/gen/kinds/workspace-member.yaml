@@ -1,0 +1,52 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# A user's membership of a workspace (Portkey-AI/openapi at the pinned commit:
+# POST /admin/workspaces/{workspaceId}/users adds users as {"users": [{id,
+# role}]} and answers no member; GET, PUT and DELETE
+# /admin/workspaces/{workspaceId}/users/{userId} read, change and remove one).
+# Written by hand because the create names the member in a list in its body
+# and answers nothing, so the member is the one the object names (an upsert),
+# as portkey_workspace_member in portkey-ai/portkey 0.4.0 makes it.
+terraform:
+- portkey_workspace_member
+kind: WorkspaceMember
+group: workspace
+shape: upsert
+params:
+  workspaceID:
+    type: string
+    placeholder: workspaceId
+  userID:
+    type: string
+    placeholder: userId
+fields:
+  role:
+    type: string
+    enum: [admin, member, manager]
+required:
+- role
+sample:
+  workspaceID: ws-example
+  userID: example-user-id
+  role: member
+# The create sends {"users": [{"id": <userID>, "role": ...}]}; the other
+# calls send the role alone.
+bodyEnvelope: users
+create:
+  method: POST
+  path: /admin/workspaces/{workspaceId}/users
+  bodyArray: true
+  body:
+    id: "{userId}"
+read:
+  method: GET
+  path: /admin/workspaces/{workspaceId}/users/{userId}
+update:
+  method: PUT
+  path: /admin/workspaces/{workspaceId}/users/{userId}
+  body: {}
+  bareBody: true
+delete:
+  method: DELETE
+  path: /admin/workspaces/{workspaceId}/users/{userId}

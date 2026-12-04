@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/configs",
+      "body": "{\"config\":{},\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"example-name\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/configs/270000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"example-name\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/configs/270000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"example-name\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/configs/270000002",
+      "body": "{\"config\":{},\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"changed-name\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/configs/270000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"changed-name\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/configs/270000002",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"hfl-live-drift\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/configs/270000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"hfl-live-drift\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/configs/270000002",
+      "body": "{\"config\":{},\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"changed-name\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/configs/270000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{},\"name\":\"changed-name\",\"slug\":270000002,\"success\":true}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/configs/270000002",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/configs/270000002",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

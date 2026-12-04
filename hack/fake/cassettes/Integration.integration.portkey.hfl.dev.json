@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/integrations",
+      "body": "{\"ai_provider_id\":\"openai\",\"name\":\"Production OpenAI\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"Production OpenAI\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"Production OpenAI\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"Production OpenAI\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/270000004",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"changed-name\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"changed-name\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/270000004",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"hfl-live-drift\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"hfl-live-drift\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/270000004",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"changed-name\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ai_provider_id\":\"openai\",\"allow_all_models\":true,\"created_at\":\"2000-01-01T00:00:00Z\",\"global_workspace_access_settings\":{\"enabled\":true},\"id\":\"example-id\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"masked_key\":\"example-masked-key\",\"name\":\"changed-name\",\"object\":\"integration\",\"organisation_id\":\"example-organisation-id\",\"slug\":270000004,\"status\":\"active\",\"workspace_count\":1}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/integrations/270000004",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/270000004",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

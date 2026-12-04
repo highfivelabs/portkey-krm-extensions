@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/mcp-integrations/example-mcpIntegrationId/capabilities",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-integrations/example-mcpIntegrationId/capabilities",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-integrations/example-mcpIntegrationId/capabilities",
+      "body": "{\"capabilities\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-integrations/example-mcpIntegrationId/capabilities",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-integrations/example-mcpIntegrationId/capabilities",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    }
+  ]
+}
