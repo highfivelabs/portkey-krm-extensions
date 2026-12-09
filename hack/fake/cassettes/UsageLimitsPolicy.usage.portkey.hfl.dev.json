@@ -8,23 +8,23 @@
       "body": "{\"conditions\":[],\"credit_limit\":1,\"group_by\":[],\"type\":\"cost\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"conditions\":[],\"created_at\":\"2000-01-01T00:00:00Z\",\"credit_limit\":1,\"group_by\":[],\"id\":270000010,\"last_reset_at\":\"2000-01-01T00:00:00Z\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"next_usage_reset_at\":\"2000-01-01T00:00:00Z\",\"object\":\"policy_usage_limits\",\"periodic_reset_days\":1,\"status\":\"active\",\"type\":\"cost\",\"value_key_usage_map\":{}}\n"
+      "response": "{\"conditions\":[],\"created_at\":\"2000-01-01T00:00:00Z\",\"credit_limit\":1,\"group_by\":[],\"id\":270000012,\"last_reset_at\":\"2000-01-01T00:00:00Z\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"next_usage_reset_at\":\"2000-01-01T00:00:00Z\",\"object\":\"policy_usage_limits\",\"periodic_reset_days\":1,\"status\":\"active\",\"type\":\"cost\",\"value_key_usage_map\":{}}\n"
     },
     {
       "method": "GET",
-      "path": "/policies/usage-limits/270000010",
+      "path": "/policies/usage-limits/270000012",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"conditions\":[],\"created_at\":\"2000-01-01T00:00:00Z\",\"credit_limit\":1,\"group_by\":[],\"id\":270000010,\"last_reset_at\":\"2000-01-01T00:00:00Z\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"next_usage_reset_at\":\"2000-01-01T00:00:00Z\",\"object\":\"policy_usage_limits\",\"periodic_reset_days\":1,\"status\":\"active\",\"type\":\"cost\",\"value_key_usage_map\":{}}\n"
+      "response": "{\"conditions\":[],\"created_at\":\"2000-01-01T00:00:00Z\",\"credit_limit\":1,\"group_by\":[],\"id\":270000012,\"last_reset_at\":\"2000-01-01T00:00:00Z\",\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"next_usage_reset_at\":\"2000-01-01T00:00:00Z\",\"object\":\"policy_usage_limits\",\"periodic_reset_days\":1,\"status\":\"active\",\"type\":\"cost\",\"value_key_usage_map\":{}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/policies/usage-limits/270000010",
+      "path": "/policies/usage-limits/270000012",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/policies/usage-limits/270000010",
+      "path": "/policies/usage-limits/270000012",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

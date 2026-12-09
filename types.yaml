@@ -170,6 +170,37 @@ kinds:
     status: active
     workspace_count: 1
   readiness: fake
+- kind: IntegrationModelAccess
+  group: integration.portkey.hfl.dev
+  version: v1alpha1
+  plural: integrationmodelaccesses
+  shape: upsert
+  read:
+    method: GET
+    path: /integrations/{slug}/models
+  update:
+    method: PUT
+    path: /integrations/{slug}/models
+  delete:
+    method: PUT
+    path: /integrations/{slug}/models
+  element:
+    key: slug
+    list: models
+    patch: models
+    unset:
+      enabled: false
+  params:
+  - name: slug
+    field: integrationId
+  terraform:
+  - portkey_integration_model_access
+  sample:
+    integrationId: example-slug-holder
+    enabled: true
+    slug: example-slug
+    base_model_slug: example-base-model-slug
+  readiness: fake
 - kind: IntegrationWorkspaceAccess
   group: integration.portkey.hfl.dev
   version: v1alpha1
@@ -299,6 +330,64 @@ kinds:
     enabled: true
     id: example-id
   readiness: fake
+- kind: Prompt
+  group: prompt.portkey.hfl.dev
+  version: v1alpha1
+  plural: prompts
+  shape: crud
+  create:
+    method: POST
+    path: /prompts
+  read:
+    method: GET
+    path: /prompts/{promptId}
+  update:
+    method: PUT
+    path: /prompts/{promptId}
+    then:
+      method: PUT
+      path: /prompts/{promptId}/makeDefault
+      lookup:
+        method: GET
+        path: /prompts/{promptId}/versions
+        match:
+          id: "{answer.prompt_version_id}"
+      request:
+        version: "{found.prompt_version}"
+      numbers:
+      - version
+  delete:
+    method: DELETE
+    path: /prompts/{promptId}
+  id:
+    param: promptId
+    from: id
+  writeOnly:
+  - is_raw_template
+  - patch
+  - version_description
+  createOnly:
+  - template_metadata
+  terraform:
+  - portkey_prompt
+  sample:
+    name: example-name
+    collection_id: example-collection-id
+    string: example-string
+    parameters: {}
+    virtual_key: example-virtual-key
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    is_raw_template: true
+    last_updated_at: '2000-01-01T00:00:00Z'
+    prompt_version: 1
+    prompt_version_description: example-prompt-version-description
+    prompt_version_id: 00000000-0000-0000-0000-000000000000
+    prompt_version_label_id: 00000000-0000-0000-0000-000000000000
+    prompt_version_status: active
+    slug: example-slug
+    status: example-status
+  readiness: fake
 - kind: PromptCollection
   group: prompt.portkey.hfl.dev
   version: v1alpha1
@@ -333,6 +422,56 @@ kinds:
     last_updated_at: '2000-01-01T00:00:00Z'
     slug: example-slug
     status: active
+  readiness: fake
+- kind: PromptPartial
+  group: prompt.portkey.hfl.dev
+  version: v1alpha1
+  plural: promptpartials
+  shape: crud
+  create:
+    method: POST
+    path: /prompts/partials
+  read:
+    method: GET
+    path: /prompts/partials/{promptPartialId}
+  update:
+    method: PUT
+    path: /prompts/partials/{promptPartialId}
+    then:
+      method: PUT
+      path: /prompts/partials/{promptPartialId}/makeDefault
+      lookup:
+        method: GET
+        path: /prompts/partials/{promptPartialId}/versions
+        match:
+          prompt_partial_version_id: "{answer.prompt_partial_version_id}"
+      request:
+        version: "{found.version}"
+      numbers:
+      - version
+  delete:
+    method: DELETE
+    path: /prompts/partials/{promptPartialId}
+  id:
+    param: promptPartialId
+    from: id
+  writeOnly:
+  - workspace_id
+  createOnly:
+  - version_description
+  terraform:
+  - portkey_prompt_partial
+  sample:
+    name: example-name
+    string: example-string
+  serverFields:
+    collection_id: 00000000-0000-0000-0000-000000000000
+    created_at: '2000-01-01T00:00:00Z'
+    last_updated_at: '2000-01-01T00:00:00Z'
+    prompt_partial_version_id: 00000000-0000-0000-0000-000000000000
+    slug: example-slug
+    status: active
+    version: 1
   readiness: fake
 - kind: Provider
   group: provider.portkey.hfl.dev
@@ -568,6 +707,28 @@ kinds:
     last_updated_at: '2024-07-30T13:27:29.000Z'
     slug: ws-test-a-174eb1
   readiness: fake
+- kind: OrganisationDefaults
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationdefaultses
+  shape: settings
+  read:
+    method: GET
+    path: /../v2/admin/organisation/defaults
+  update:
+    method: PUT
+    path: /../v2/admin/organisation/defaults
+  compare:
+    input_guardrails[]: slugObject
+    output_guardrails[]: slugObject
+  terraform:
+  - portkey_organisation_defaults
+  sample:
+    input_guardrails:
+    - pg-example-input
+    output_guardrails:
+    - pg-example-output
+  readiness: fake
 - kind: ScimWorkspaceMapping
   group: scim.portkey.hfl.dev
   version: v1alpha1
@@ -658,145 +819,6 @@ kinds:
     userID: example-user-id
     role: member
   readiness: fake
-- kind: IntegrationModelAccess
-  group: integration.portkey.hfl.dev
-  version: v1alpha1
-  plural: integrationmodelaccesses
-  shape: upsert
-  read:
-    method: GET
-    path: /integrations/{slug}/models
-  update:
-    method: PUT
-    path: /integrations/{slug}/models
-  delete:
-    method: DELETE
-    path: /integrations/{slug}/models
-  params:
-  - name: slug
-    field: slug
-  terraform:
-  - portkey_integration_model_access
-  sample:
-    integrationId: example-integrationId
-    modelSlug: example-modelSlug
-    models: []
-    slug: example-slug
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: One model in an integration's models (GET and PUT /integrations/{slug}/models, {\"models\": [{slug, enabled, ...}]}): an element kind, but the generator names the integration's {slug} path parameter and the model's own slug field alike (spec field slug), and overrides.paramFields does not apply to element kinds."
-    - "path: the best match /integrations/{slug}/models lacks the words access; confirm it is this resource"
-    - "fields from Terraform schema; confirm against API: baseModelSlug, enabled, integrationId, isCustom, isFinetune, modelSlug, pricingConfig"
-    candidates:
-    - GET POST /integrations
-    - GET PUT DELETE /integrations/{slug}
-    - GET POST /policies/access
-    - GET POST /mcp-integrations
-    - GET PUT DELETE /policies/access/{accessPolicyId}
-- kind: OrganisationDefaults
-  group: organisation.portkey.hfl.dev
-  version: v1alpha1
-  plural: organisationdefaultses
-  shape: settings
-  read:
-    method: GET
-    path: /admin/organisation/settings
-  update:
-    method: PUT
-    path: /admin/organisation/settings
-  terraform:
-  - portkey_organisation_defaults
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The organisation's default guardrails are read and written at /v2/admin/organisation/defaults, which the pinned spec does not describe and which is outside the Connection's /v1 base URL."
-    - "path: the best match /admin/organisation/settings lacks the words default; confirm it is this resource"
-    - "fields from Terraform schema; confirm against API: inputGuardrails, outputGuardrails"
-    candidates:
-    - PUT /prompts/{promptId}/makeDefault
-    - GET PUT /admin/organisation/auth-settings
-    - PUT /prompts/partials/{promptPartialId}/makeDefault
-    - GET POST /admin/organisation/auth-settings/domains
-    - PUT DELETE /admin/organisation/auth-settings/domains/{id}
-- kind: Prompt
-  group: prompt.portkey.hfl.dev
-  version: v1alpha1
-  plural: prompts
-  shape: crud
-  create:
-    method: POST
-    path: /prompts
-  read:
-    method: GET
-    path: /prompts/{promptId}
-  update:
-    method: PUT
-    path: /prompts/{promptId}
-  delete:
-    method: DELETE
-    path: /prompts/{promptId}
-  params:
-  - name: promptId
-    field: promptId
-  terraform:
-  - portkey_prompt
-  sample:
-    collection_id: example-collection-id
-    model: example-model
-    name: example-name
-    parameters: {}
-    promptId: example-promptId
-    string: example-string
-    template: example-template
-    virtual_key: example-virtual-key
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: Changing a prompt's template makes a new version (PUT /prompts/{promptId}), which a read answers only once it is made the default by a second call (PUT /prompts/{promptId}/makeDefault) that names the version's number, found in GET /prompts/{promptId}/versions by the ID the update answered. The runtime has no call after an update whose body takes a value found in another call's answer; without it each sync would make another version."
-    - "fields from Terraform schema; confirm against API: template"
-    candidates:
-    - GET POST /prompts/partials
-    - GET PUT DELETE /prompts/partials/{promptPartialId}
-    - GET /prompts/{promptId}/versions
-    - GET PUT /prompts/{promptId}/versions/{versionId}
-- kind: PromptPartial
-  group: prompt.portkey.hfl.dev
-  version: v1alpha1
-  plural: promptpartials
-  shape: crud
-  create:
-    method: POST
-    path: /prompts/partials
-  read:
-    method: GET
-    path: /prompts/partials/{promptPartialId}
-  update:
-    method: PUT
-    path: /prompts/partials/{promptPartialId}
-  delete:
-    method: DELETE
-    path: /prompts/partials/{promptPartialId}
-  params:
-  - name: promptPartialId
-    field: promptPartialId
-  terraform:
-  - portkey_prompt_partial
-  sample:
-    content: example-content
-    name: example-name
-    promptPartialId: example-promptPartialId
-    string: example-string
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: As portkey_prompt: a changed partial is a new version that must be made the default (PUT /prompts/partials/{promptPartialId}/makeDefault) by its number."
-    - "fields from Terraform schema; confirm against API: content"
-    candidates:
-    - GET /prompts/partials/{promptPartialId}/versions
-    - PUT /prompts/partials/{promptPartialId}/makeDefault
-    - GET POST /prompts
-    - GET PUT DELETE /prompts/{promptId}
 - kind: WorkspaceSecuritySettings
   group: workspace.portkey.hfl.dev
   version: v1alpha1
@@ -804,28 +826,20 @@ kinds:
   shape: settings
   read:
     method: GET
-    path: /admin/organisation/security-settings/encryption
+    path: /admin/workspaces/{workspaceId}
   update:
     method: PUT
-    path: /admin/organisation/security-settings/encryption
-  envelope: encryption_settings
-  bodyEnvelope: encryption_settings
+    path: /admin/workspaces/{workspaceId}
+    merge: true
+  params:
+  - name: workspaceId
+    field: workspaceID
+  envelope: security_settings
+  bodyEnvelope: security_settings
   terraform:
   - portkey_workspace_security_settings
   sample:
-    key_arn: example-key-arn
-    region: example-region
-    workspaceId: example-workspaceId
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: A workspace's security_settings (35 permission flags), written by PUT /admin/workspaces/{workspaceId} and read from its GET, are not in the pinned spec's request or response schemas; the generator's match (/admin/organisation/security-settings/...) is the organisation's, not a workspace's."
-    - "path: the best match /admin/organisation/security-settings/encryption lacks the words workspace; confirm it is this resource"
-    - "envelope: the request body is wrapped in encryption_settings; confirm the read answers the same"
-    - "fields from Terraform schema; confirm against API: managersUpdateWs, managersViewAllData, managersViewAnalytics, managersViewApiKeys, managersViewConfigs, managersViewGuardrails, managersViewLogMetadata, managersViewLogs, managersViewPrompts, managersViewVirtualKeys, managersWriteApiKeys, managersWriteConfigs and 24 more"
-    candidates:
-    - GET PUT /admin/organisation/security-settings/permissions
-    - GET POST /admin/workspaces
-    - GET PUT DELETE /admin/workspaces/{workspaceId}
-    - GET POST /scim/workspaces
-    - GET PUT /integrations/{slug}/workspaces
+    workspaceID: ws-security-example
+    membersViewLogs: true
+    managersViewLogs: true
+  readiness: fake

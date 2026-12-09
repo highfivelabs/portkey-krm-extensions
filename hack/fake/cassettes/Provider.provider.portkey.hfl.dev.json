@@ -8,75 +8,75 @@
       "body": "{\"integration_id\":\"example-integration-id\",\"name\":\"example-name\",\"workspace_id\":\"example-workspace-id\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"example-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"example-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "GET",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"example-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"example-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "GET",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"example-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"example-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "PUT",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"changed-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"changed-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "GET",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"changed-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"changed-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "PUT",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"hfl-live-drift\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"hfl-live-drift\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "GET",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"hfl-live-drift\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"hfl-live-drift\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "PUT",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"changed-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"changed-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "GET",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"changed-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000007,\"status\":\"active\"}\n"
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"integration_id\":\"example-integration-id\",\"name\":\"changed-name\",\"object\":\"provider\",\"reset_usage\":0,\"slug\":270000009,\"status\":\"active\"}\n"
     },
     {
       "method": "DELETE",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/providers/270000007?workspace_id=example-workspace-id",
+      "path": "/providers/270000009?workspace_id=example-workspace-id",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

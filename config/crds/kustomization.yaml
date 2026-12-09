@@ -6,12 +6,16 @@ resources:
 - config.portkey.hfl.dev_configs.yaml
 - core.portkey.hfl.dev_connections.yaml
 - guardrail.portkey.hfl.dev_guardrails.yaml
+- integration.portkey.hfl.dev_integrationmodelaccesses.yaml
 - integration.portkey.hfl.dev_integrations.yaml
 - integration.portkey.hfl.dev_integrationworkspaceaccesses.yaml
 - mcp.portkey.hfl.dev_mcpintegrationcapabilitieses.yaml
 - mcp.portkey.hfl.dev_mcpintegrations.yaml
 - mcp.portkey.hfl.dev_mcpintegrationworkspaceaccesses.yaml
+- organisation.portkey.hfl.dev_organisationdefaultses.yaml
 - prompt.portkey.hfl.dev_promptcollections.yaml
+- prompt.portkey.hfl.dev_promptpartials.yaml
+- prompt.portkey.hfl.dev_prompts.yaml
 - provider.portkey.hfl.dev_providers.yaml
 - rate.portkey.hfl.dev_ratelimitspolicies.yaml
 - scim.portkey.hfl.dev_scimworkspacemappings.yaml
@@ -21,3 +25,4 @@ resources:
 - workspace.portkey.hfl.dev_workspacedefaultses.yaml
 - workspace.portkey.hfl.dev_workspacemembers.yaml
 - workspace.portkey.hfl.dev_workspaces.yaml
+- workspace.portkey.hfl.dev_workspacesecuritysettingses.yaml

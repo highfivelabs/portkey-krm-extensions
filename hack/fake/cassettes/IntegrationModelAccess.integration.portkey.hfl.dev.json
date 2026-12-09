@@ -1,0 +1,109 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/models",
+      "body": "{\"models\":[{\"base_model_slug\":\"example-base-model-slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"example-base-model-slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"example-base-model-slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"example-base-model-slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/models",
+      "body": "{\"models\":[{\"base_model_slug\":\"changed-base_model_slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"changed-base_model_slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"changed-base_model_slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"changed-base_model_slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/models",
+      "body": "{\"models\":[{\"base_model_slug\":\"hfl-live-drift\",\"enabled\":true,\"slug\":\"example-slug\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"hfl-live-drift\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"hfl-live-drift\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/models",
+      "body": "{\"models\":[{\"base_model_slug\":\"changed-base_model_slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"changed-base_model_slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"changed-base_model_slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[{\"base_model_slug\":\"changed-base_model_slug\",\"enabled\":true,\"slug\":\"example-slug\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/integrations/example-slug-holder/models",
+      "body": "{\"models\":[{\"enabled\":false,\"slug\":\"example-slug\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/example-slug-holder/models",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"models\":[]}\n"
+    }
+  ]
+}

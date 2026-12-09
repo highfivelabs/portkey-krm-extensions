@@ -1,0 +1,34 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The organisation's default guardrails, enforced on every workspace: GET and
+# PUT /v2/admin/organisation/defaults, beside the Connection's /v1 base URL.
+# The pinned spec does not describe the path; the calls are those
+# portkey-ai/portkey 0.4.0 sends. Written as guardrail slugs or IDs, read as
+# {id, slug} objects. A list left out of the spec is left as it is; deleting
+# the object leaves the defaults as they are.
+terraform:
+- portkey_organisation_defaults
+kind: OrganisationDefaults
+group: organisation
+shape: settings
+params: {}
+fields:
+  input_guardrails:
+    type: array
+    items: {type: string}
+  output_guardrails:
+    type: array
+    items: {type: string}
+compare:
+  "input_guardrails[]": slugObject
+  "output_guardrails[]": slugObject
+sample:
+  input_guardrails: [pg-example-input]
+  output_guardrails: [pg-example-output]
+read:
+  method: GET
+  path: /../v2/admin/organisation/defaults
+update:
+  method: PUT
+  path: /../v2/admin/organisation/defaults

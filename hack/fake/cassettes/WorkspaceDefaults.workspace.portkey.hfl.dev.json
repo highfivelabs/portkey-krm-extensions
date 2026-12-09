@@ -7,14 +7,14 @@
       "path": "/admin/workspaces/ws-example",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaults\":{}}\n"
+      "response": "{\"defaults\":{},\"security_settings\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/admin/workspaces/ws-example",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaults\":{}}\n"
+      "response": "{\"defaults\":{},\"security_settings\":{}}\n"
     },
     {
       "method": "PUT",

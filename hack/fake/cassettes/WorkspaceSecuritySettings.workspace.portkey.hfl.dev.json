@@ -1,0 +1,50 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-security-example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"defaults\":{},\"security_settings\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-security-example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"defaults\":{},\"security_settings\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-security-example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"defaults\":{},\"security_settings\":{}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/workspaces/ws-security-example",
+      "body": "{\"security_settings\":{\"managersViewLogs\":true,\"membersViewLogs\":true}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"security_settings\":{\"managersViewLogs\":true,\"membersViewLogs\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/workspaces/ws-security-example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"security_settings\":{\"managersViewLogs\":true,\"membersViewLogs\":true}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/workspaces/ws-security-example",
+      "body": "{\"security_settings\":{}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"security_settings\":{\"managersViewLogs\":true,\"membersViewLogs\":true}}\n"
+    }
+  ]
+}

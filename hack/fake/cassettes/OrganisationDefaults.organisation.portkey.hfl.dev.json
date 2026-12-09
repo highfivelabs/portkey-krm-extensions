@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/v2/admin/organisation/defaults",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/admin/organisation/defaults",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/admin/organisation/defaults",
+      "body": "{\"input_guardrails\":[\"pg-example-input\"],\"output_guardrails\":[\"pg-example-output\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"input_guardrails\":[{\"id\":\"1\",\"slug\":\"pg-example-input\"}],\"output_guardrails\":[{\"id\":\"1\",\"slug\":\"pg-example-output\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/admin/organisation/defaults",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"input_guardrails\":[{\"id\":\"1\",\"slug\":\"pg-example-input\"}],\"output_guardrails\":[{\"id\":\"1\",\"slug\":\"pg-example-output\"}]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/admin/organisation/defaults",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"input_guardrails\":[{\"id\":\"1\",\"slug\":\"pg-example-input\"}],\"output_guardrails\":[{\"id\":\"1\",\"slug\":\"pg-example-output\"}]}\n"
+    }
+  ]
+}

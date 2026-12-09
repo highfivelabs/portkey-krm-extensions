@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: prompts.prompt.portkey.hfl.dev
+  name: promptpartials.prompt.portkey.hfl.dev
   annotations:
-    hfl.dev/terraform: portkey_prompt
-    hfl.dev/api-path: /prompts/{promptId}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: portkey_prompt_partial
+    hfl.dev/api-path: /prompts/partials/{promptPartialId}
+    hfl.dev/readiness: fake
 spec:
   group: prompt.portkey.hfl.dev
   scope: Namespaced
   names:
-    kind: Prompt
-    listKind: PromptList
-    plural: prompts
-    singular: prompt
+    kind: PromptPartial
+    listKind: PromptPartialList
+    plural: promptpartials
+    singular: promptpartial
     categories:
     - hfl
     - portkey
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "Prompt: DRAFT for Terraform's portkey_prompt, not reconciled (no controller runs for it). Open items: known blocker: Changing a prompt's template makes a new version (PUT /prompts/{promptId}), which a read answers only once it is made the default by a second call (PUT /prompts/{promptId}/makeDefault) that names the version's number, found in GET /prompts/{promptId}/versions by the ID the update answered. The runtime has no call after an update whose body takes a value found in another call's answer; without it each sync would make another version.; fields from Terraform schema; confirm against API: template"
+        description: "PromptPartial: crud resource at /prompts/partials/{promptPartialId}. Terraform equivalent: portkey_prompt_partial. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,31 +48,15 @@ spec:
           spec:
             type: object
             properties:
-              promptId:
-                type: string
-                description: Fills {promptId} in the API path.
-              collection_id:
-                description: UUID or slug of the collection
-                type: string
-              model:
-                description: The model to use for the prompt
+              workspace_id:
+                description: Required for Admin keys
                 type: string
               name:
                 type: string
-              parameters:
-                description: Parameters for the prompt
-                type: object
-                x-kubernetes-preserve-unknown-fields: true
-              template:
+              string:
+                description: Prompt partial template in string format
                 type: string
               version_description:
-                description: The description of the prompt version
-                type: string
-              virtual_key:
-                description: The virtual key to use for the prompt
-                type: string
-              string:
-                description: Prompt template in string format
                 type: string
               connectionRef:
                 type: object
@@ -113,15 +97,11 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - collection_id
-            - model
-            - name
-            - parameters
-            - promptId
-            - string
-            - template
-            - virtual_key
+            x-kubernetes-validations:
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: has(self.string) || (has(self.fieldRefs) && 'string' in self.fieldRefs) || (has(self.secretRefs) && 'string' in self.secretRefs)
+              message: spec.string is required (or set it from spec.fieldRefs.string or spec.secretRefs.string)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -135,7 +115,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: created_at, prompt_version, prompt_version_id, prompt_version_status, slug, status, updated_at"
               conditions:
                 type: array
                 items:

@@ -114,15 +114,7 @@ The kinds and their calls are in `zz_generated.report.md`.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-5 of the 23 Terraform gap types have no kind: 5 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`).
-
-| Terraform | Status | Why |
-| --- | --- | --- |
-| `portkey_integration_model_access` | draft `IntegrationModelAccess` | One model in an integration's models (GET and PUT /integrations/{slug}/models, {"models": [{slug, enabled, ...}]}): an element kind, but the generator names the integration's {slug} path parameter and the model's own slug field alike (spec field slug), and overrides.paramFields does not apply to element kinds. |
-| `portkey_organisation_defaults` | draft `OrganisationDefaults` | The organisation's default guardrails are read and written at /v2/admin/organisation/defaults, which the pinned spec does not describe and which is outside the Connection's /v1 base URL. |
-| `portkey_prompt` | draft `Prompt` | Changing a prompt's template makes a new version (PUT /prompts/{promptId}), which a read answers only once it is made the default by a second call (PUT /prompts/{promptId}/makeDefault) that names the version's number, found in GET /prompts/{promptId}/versions by the ID the update answered. The runtime has no call after an update whose body takes a value found in another call's answer; without it each sync would make another version. |
-| `portkey_prompt_partial` | draft `PromptPartial` | As portkey_prompt: a changed partial is a new version that must be made the default (PUT /prompts/partials/{promptPartialId}/makeDefault) by its number. |
-| `portkey_workspace_security_settings` | draft `WorkspaceSecuritySettings` | A workspace's security_settings (35 permission flags), written by PUT /admin/workspaces/{workspaceId} and read from its GET, are not in the pinned spec's request or response schemas; the generator's match (/admin/organisation/security-settings/...) is the organisation's, not a workspace's. |
+Every one of the 23 Terraform gap types has a kind.
 <!-- END generated: not covered -->
 
 ## For agents (MCP)
