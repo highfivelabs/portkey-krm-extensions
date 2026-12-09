@@ -12,4 +12,8 @@
 # Admin API key of a dedicated test organization.
 secret: krm-live-portkey      # JSON: {"apiKey": "..."}
 target: api.portkey.ai
+# Keep OrganisationDefaults and WorkspaceSecuritySettings out of this list:
+# they change account-wide settings (every workspace's default guardrails, a
+# workspace's permission flags), beyond anything a test run creates, and
+# deleting the object does not restore the previous values.
 kinds: []

@@ -6,7 +6,8 @@
 # The pinned spec does not describe the path; the calls are those
 # portkey-ai/portkey 0.4.0 sends. Written as guardrail slugs or IDs, read as
 # {id, slug} objects. A list left out of the spec is left as it is; deleting
-# the object leaves the defaults as they are.
+# the object leaves the defaults as they are: abandon-only, since the runtime
+# keeps no previous values to restore.
 terraform:
 - portkey_organisation_defaults
 kind: OrganisationDefaults

@@ -60,7 +60,11 @@ Settings that always exist (`McpIntegrationCapabilities`,
 `WorkspaceDefaults`) are taken over and updated, never deleted: deleting the
 object leaves them as they are. Deleting an `IntegrationWorkspaceAccess` or
 `McpIntegrationWorkspaceAccess` disables that workspace's access, as the
-provider does. An `ApiKey`'s key is answered once, by the create: set
+provider does.
+
+`OrganisationDefaults` and `WorkspaceSecuritySettings` change account-wide
+settings and are abandon-only: deleting the object never restores the
+previous values. Note them down before applying one. An `ApiKey`'s key is answered once, by the create: set
 `spec.writeSecretRef.name` to have it written to a Secret.
 
 ## Install
