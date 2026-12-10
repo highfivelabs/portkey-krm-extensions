@@ -69,30 +69,24 @@ spec:
                   type: object
                   properties:
                     credit_limit:
-                      description: Credit Limit. Used for tracking usage
                       type: integer
                     type:
-                      description: Type of credit limit
                       type: string
                       enum:
                       - cost
                       - tokens
                     alert_threshold:
-                      description: Alert Threshold. Used for alerting when usage reaches more than this
                       type: integer
                     periodic_reset:
-                      description: Reset the usage periodically.
                       nullable: true
                       type: string
                       enum:
                       - monthly
                       - weekly
                     periodic_reset_days:
-                      description: Reset the usage counter every N days (1-365). Mutually exclusive with periodic_reset.
                       nullable: true
                       type: integer
                     next_usage_reset_at:
-                      description: ISO 8601 datetime for the next scheduled usage reset. Auto-computed from periodic_reset or periodic_reset_days if not provided.
                       nullable: true
                       type: string
               rate_limits:

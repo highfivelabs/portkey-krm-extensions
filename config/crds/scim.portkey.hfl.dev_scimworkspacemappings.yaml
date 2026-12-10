@@ -49,20 +49,16 @@ spec:
             type: object
             properties:
               workspace_id:
-                description: ID or slug (ws_ prefix) of the workspace to map the SCIM group to.
                 type: string
               role:
-                description: Role assigned to group members in the workspace.
                 type: string
                 enum:
                 - admin
                 - member
                 - manager
               scim_group_id:
-                description: ID of an existing SCIM group. Required if scim_group_name is not provided.
                 type: string
               scim_group_name:
-                description: Display name for the SCIM group. If the group doesn't exist, it will be created. Required if scim_group_id is not provided. Must not match the pattern-based auto-provisioning format (e.g. ws-name-role-admin).
                 type: string
               connectionRef:
                 type: object

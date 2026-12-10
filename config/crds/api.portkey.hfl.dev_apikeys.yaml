@@ -59,12 +59,10 @@ spec:
               description:
                 type: string
               organisation_id:
-                description: Organisation ID. Optional when calling via an org-level API key (picked from auth context).
                 type: string
               workspace_id:
                 type: string
               user_id:
-                description: "**Required** when sub-type path parameter is 'user'. Not required when sub-type is 'service'."
                 type: string
               rate_limits:
                 nullable: true
@@ -78,7 +76,6 @@ spec:
                       - requests
                       - tokens
                     unit:
-                      description: "Rate limit unit: requests/tokens per day, hour, minute, second, or week."
                       type: string
                       enum:
                       - rpd
@@ -96,30 +93,24 @@ spec:
                 type: object
                 properties:
                   credit_limit:
-                    description: Credit Limit. Used for tracking usage
                     type: integer
                   type:
-                    description: Type of credit limit
                     type: string
                     enum:
                     - cost
                     - tokens
                   alert_threshold:
-                    description: Alert Threshold. Used for alerting when usage reaches more than this
                     type: integer
                   periodic_reset:
-                    description: Reset the usage periodically.
                     nullable: true
                     type: string
                     enum:
                     - monthly
                     - weekly
                   periodic_reset_days:
-                    description: Reset the usage counter every N days (1-365). Mutually exclusive with periodic_reset.
                     nullable: true
                     type: integer
                   next_usage_reset_at:
-                    description: ISO 8601 datetime for the next scheduled usage reset. Auto-computed from periodic_reset or periodic_reset_days if not provided.
                     nullable: true
                     type: string
               scopes:
@@ -135,34 +126,28 @@ spec:
                   config_id:
                     type: string
                   allow_config_override:
-                    description: When false, the pinned config_id cannot be overridden at request time.
                     type: boolean
               alert_emails:
                 type: array
                 items:
                   type: string
               expires_at:
-                description: ISO 8601 datetime at which this key expires. Must not exceed the org/workspace maximum TTL if configured.
                 nullable: true
                 type: string
               rotation_policy:
-                description: Automatic key rotation configuration. Requires either rotation_period or next_rotation_at.
                 nullable: true
                 type: object
                 properties:
                   rotation_period:
-                    description: How often to automatically rotate the key.
                     nullable: true
                     type: string
                     enum:
                     - weekly
                     - monthly
                   next_rotation_at:
-                    description: Explicit datetime for the next rotation. Mutually exclusive with rotation_period.
                     nullable: true
                     type: string
                   key_transition_period_ms:
-                    description: Duration in milliseconds during which the previous key remains valid after rotation. Minimum 30 minutes (1800000). Must be less than the full rotation period.
                     type: integer
               connectionRef:
                 type: object

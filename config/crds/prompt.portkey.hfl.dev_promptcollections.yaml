@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               workspace_id:
-                description: ID or slug of the workspace
                 type: string
               name:
-                description: Name of the collection
                 type: string
               parent_collection_id:
-                description: ID or slug of the parent collection (optional)
                 type: string
               connectionRef:
                 type: object

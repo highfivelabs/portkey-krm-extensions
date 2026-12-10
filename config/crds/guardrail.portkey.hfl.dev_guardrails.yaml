@@ -49,28 +49,22 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the guardrail
                 type: string
               target:
-                description: Target type for the guardrail. Use "llm" for LLM API requests (default) or "mcp_tools" for MCP tool calls.
                 type: string
                 enum:
                 - llm
                 - mcp_tools
               workspace_id:
-                description: Workspace UUID (required if organisation_id not provided and not using API key)
                 type: string
               organisation_id:
-                description: Organisation UUID (required if workspace_id not provided and not using API key)
                 type: string
               checks:
-                description: Array of guardrail checks to apply. Required for "llm" target; optional for "mcp_tools" target.
                 type: array
                 items:
                   type: object
                   properties:
                     id:
-                      description: Identifier of the guardrail check type
                       type: string
                       enum:
                       - default.jwt
@@ -121,67 +115,51 @@ spec:
                       - panw-prisma-airs.intercept
                     parameters:
                       x-kubernetes-preserve-unknown-fields: true
-                      description: Configuration parameters specific to the check type
                     name:
-                      description: Custom name for this specific check instance
                       type: string
                     is_enabled:
-                      description: Whether this check is enabled
                       type: boolean
                   required:
                   - id
               actions:
-                description: Actions to take when guardrail checks fail or pass
                 type: object
                 properties:
                   deny:
-                    description: Whether to deny the request when guardrail check fails
                     type: boolean
                     default: false
                   async:
-                    description: Whether the guardrail check should be performed asynchronously
                     type: boolean
                     default: false
                   on_success:
-                    description: Actions to take when guardrail check passes
                     type: object
                     properties:
                       feedback:
-                        description: Feedback configuration for successful checks
                         type: object
                         properties:
                           value:
-                            description: Feedback value for successful checks
                             type: number
                             default: 5
                           weight:
-                            description: Weight of the feedback
                             type: number
                             default: 1
                           metadata:
-                            description: Additional metadata for the feedback
                             type: string
                             default: ""
                     required:
                     - feedback
                   on_fail:
-                    description: Actions to take when guardrail check fails
                     type: object
                     properties:
                       feedback:
-                        description: Feedback configuration for failed checks
                         type: object
                         properties:
                           value:
-                            description: Feedback value for failed checks
                             type: number
                             default: -5
                           weight:
-                            description: Weight of the feedback
                             type: number
                             default: 1
                           metadata:
-                            description: Additional metadata for the feedback
                             type: string
                             default: ""
                     required:

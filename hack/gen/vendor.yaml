@@ -74,7 +74,7 @@ overrides:
       name: {type: string, required: true}
       config: {type: object, required: true, x-kubernetes-preserve-unknown-fields: true}
     /providers/{slug}:
-      workspace_id: {type: string, required: true, description: 'optional, needed when using organisation admin API keys'}
+      workspace_id: {type: string, required: true}
   # A provider's workspace is named in each call's query, never in an update.
   createOnly:
     /providers/{slug}: [workspace_id]
