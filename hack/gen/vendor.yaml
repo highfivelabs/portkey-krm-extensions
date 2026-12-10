@@ -151,3 +151,31 @@ overrides:
       lookup: {path: "/prompts/partials/{promptPartialId}/versions", match: {prompt_partial_version_id: "{answer.prompt_partial_version_id}"}}
       request: {version: "{found.version}"}
       numbers: [version]
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  ApiKey:
+    spec.usage_limits.periodic_reset_days: Resets usage every N days, 1 to 365. Set this or periodic_reset, not both.
+    spec.rotation_policy: Automatic key rotation. Needs rotation_period or next_rotation_at, not both.
+    spec.rotation_policy.key_transition_period_ms: 'How long the old key keeps working after a rotation, in milliseconds: at least 1800000 (30 minutes) and shorter than the rotation period.'
+    spec.expires_at: When the key expires (ISO 8601), within any maximum lifetime the organization or workspace sets.
+  Guardrail:
+    spec.checks: Required when the target is llm; optional for mcp_tools.
+  Integration:
+    spec.configurations.oauth_token_endpoint: Required for oauthClientCredentials and wif authentication.
+    spec.configurations.oauth_client_id: Required for oauthClientCredentials and wif authentication.
+    spec.configurations.oauth_client_secret: Required for oauthClientCredentials and wif authentication.
+    spec.configurations.openai_identity_provider_id: Required for wif authentication.
+    spec.configurations.openai_service_account_id: Required for wif authentication.
+    spec.configurations.anthropic_federation_rule_id: Required for wif authentication.
+    spec.configurations.anthropic_organization_id: Required for wif authentication.
+    spec.configurations.anthropic_service_account_id: Required for wif authentication.
+    spec.configurations.azure_entra_tenant_id: Required for entra authentication.
+    spec.configurations.azure_entra_client_id: Required for entra authentication.
+    spec.configurations.azure_entra_client_secret: Required for entra authentication.
+    spec.configurations.aws_access_key_id: Required for accessKey authentication.
+    spec.configurations.aws_secret_access_key: Required for accessKey authentication.
+    spec.configurations.aws_role_arn: Required for assumedRole authentication.
+    spec.configurations.vertex_project_id: Required for basic authentication.
+    spec.configurations.vertex_service_account_json: Required for serviceAccount authentication.

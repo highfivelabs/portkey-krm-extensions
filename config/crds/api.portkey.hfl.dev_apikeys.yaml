@@ -110,6 +110,7 @@ spec:
                   periodic_reset_days:
                     nullable: true
                     type: integer
+                    description: Resets usage every N days, 1 to 365. Set this or periodic_reset, not both.
                   next_usage_reset_at:
                     nullable: true
                     type: string
@@ -134,6 +135,7 @@ spec:
               expires_at:
                 nullable: true
                 type: string
+                description: When the key expires (ISO 8601), within any maximum lifetime the organization or workspace sets.
               rotation_policy:
                 nullable: true
                 type: object
@@ -149,6 +151,8 @@ spec:
                     type: string
                   key_transition_period_ms:
                     type: integer
+                    description: "How long the old key keeps working after a rotation, in milliseconds: at least 1800000 (30 minutes) and shorter than the rotation period."
+                description: Automatic key rotation. Needs rotation_period or next_rotation_at, not both.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

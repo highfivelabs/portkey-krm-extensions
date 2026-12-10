@@ -75,10 +75,13 @@ spec:
                     type: string
                   oauth_token_endpoint:
                     type: string
+                    description: Required for oauthClientCredentials and wif authentication.
                   oauth_client_id:
                     type: string
+                    description: Required for oauthClientCredentials and wif authentication.
                   oauth_client_secret:
                     type: string
+                    description: Required for oauthClientCredentials and wif authentication.
                   oauth_scope:
                     type: string
                   wif_identity_source:
@@ -89,18 +92,23 @@ spec:
                     type: string
                   openai_identity_provider_id:
                     type: string
+                    description: Required for wif authentication.
                   openai_service_account_id:
                     type: string
+                    description: Required for wif authentication.
                   is_key_required:
                     type: boolean
                   anthropic_inspect_stream_for_overloaded_error:
                     type: boolean
                   anthropic_federation_rule_id:
                     type: string
+                    description: Required for wif authentication.
                   anthropic_organization_id:
                     type: string
+                    description: Required for wif authentication.
                   anthropic_service_account_id:
                     type: string
+                    description: Required for wif authentication.
                   anthropic_workspace_id:
                     type: string
                   azure_auth_mode:
@@ -132,10 +140,13 @@ spec:
                       - azure_model_slug
                   azure_entra_tenant_id:
                     type: string
+                    description: Required for entra authentication.
                   azure_entra_client_id:
                     type: string
+                    description: Required for entra authentication.
                   azure_entra_client_secret:
                     type: string
+                    description: Required for entra authentication.
                   azure_managed_client_id:
                     type: string
                   aws_auth_type:
@@ -147,10 +158,13 @@ spec:
                     type: string
                   aws_access_key_id:
                     type: string
+                    description: Required for accessKey authentication.
                   aws_secret_access_key:
                     type: string
+                    description: Required for accessKey authentication.
                   aws_role_arn:
                     type: string
+                    description: Required for assumedRole authentication.
                   aws_external_id:
                     nullable: true
                     type: string
@@ -163,9 +177,11 @@ spec:
                     type: string
                   vertex_project_id:
                     type: string
+                    description: Required for basic authentication.
                   vertex_service_account_json:
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
+                    description: Required for serviceAccount authentication.
                   azure_foundry_url:
                     type: string
                   azure_api_version:

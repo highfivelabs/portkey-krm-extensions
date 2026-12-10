@@ -121,6 +121,7 @@ spec:
                       type: boolean
                   required:
                   - id
+                description: Required when the target is llm; optional for mcp_tools.
               actions:
                 type: object
                 properties:
