@@ -5,8 +5,8 @@ metadata:
   name: organisationdefaultses.organisation.portkey.hfl.dev
   annotations:
     hfl.dev/terraform: portkey_organisation_defaults
-    hfl.dev/api-path: /admin/organisation/settings
-    hfl.dev/readiness: draft
+    hfl.dev/api-path: GET /../v2/admin/organisation/defaults; PUT /../v2/admin/organisation/defaults
+    hfl.dev/readiness: fake
 spec:
   group: organisation.portkey.hfl.dev
   scope: Namespaced
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "OrganisationDefaults: DRAFT for Terraform's portkey_organisation_defaults, not reconciled (no controller runs for it). Open items: known blocker: The organisation's default guardrails are read and written at /v2/admin/organisation/defaults, which the pinned spec does not describe and which is outside the Connection's /v1 base URL.; path: the best match /admin/organisation/settings lacks the words default; confirm it is this resource; fields from Terraform schema; confirm against API: inputGuardrails, outputGuardrails"
+        description: "OrganisationDefaults: settings resource at GET /../v2/admin/organisation/defaults; PUT /../v2/admin/organisation/defaults. Terraform equivalent: portkey_organisation_defaults. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,11 +48,11 @@ spec:
           spec:
             type: object
             properties:
-              inputGuardrails:
+              input_guardrails:
                 type: array
                 items:
                   type: string
-              outputGuardrails:
+              output_guardrails:
                 type: array
                 items:
                   type: string

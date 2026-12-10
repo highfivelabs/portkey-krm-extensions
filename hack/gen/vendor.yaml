@@ -50,9 +50,6 @@ overrides:
   # A SCIM mapping and a workspace member: hand-written kinds (hack/gen/kinds/).
   - /scim/workspaces/{scimWorkspaceGroupId}
   - /admin/workspaces/{workspaceId}/users/{userId}
-  # A prompt and a partial: see draftNotes.
-  - /prompts/{promptId}
-  - /prompts/partials/{promptPartialId}
   - /prompts/{promptId}/completions
   - /prompts/{promptId}/render
   # Terraform types whose matching path lacks their words.
@@ -66,6 +63,8 @@ overrides:
   # A path parameter under the name the generator gives its others (it
   # lowercases a camelCase placeholder).
   paramFields:
+    # An integration's {slug} beside a model's own slug field.
+    /integrations/{slug}/models: {slug: integrationId}
     /mcp-integrations/{mcpIntegrationId}/capabilities: {mcpIntegrationId: mcpIntegrationID}
   # A provider lives in a workspace, which every call names.
   extraFields:
@@ -101,6 +100,8 @@ overrides:
     /providers/{slug}: {workspace_id: "{workspace_id}"}
   # Credentials a read answers masked or not at all.
   writeOnly:
+    # Taken by the write in another form, or not answered by the read.
+    /prompts/{promptId}: [is_raw_template, patch]
     /integrations/{slug}: [configurations]
     /mcp-integrations/{mcpIntegrationId}: [configurations]
     /secret-references/{secretReferenceId}: [auth_config]
@@ -111,6 +112,15 @@ overrides:
   # the provider writes them: a PUT of a one-element list changes that entry
   # alone; taking it out disables it.
   elements:
+    # One model in an integration's models: a PUT of a one-element list
+    # changes that model alone; taking it out disables it.
+    portkey_integration_model_access:
+      item: /integrations/{slug}/models
+      key: slug
+      list: models
+      patch: models
+      unset: {enabled: false}
+      method: put
     portkey_integration_workspace_access:
       item: /integrations/{slug}/workspaces
       key: id
@@ -125,33 +135,19 @@ overrides:
       patch: workspaces
       unset: {enabled: false}
       method: put
-# What keeps each draft from being a kind (krm-rest-runtime's README, "Draft
-# kinds"); the README's "Not covered" table is generated from these.
-draftNotes:
-  portkey_prompt: >-
-    Changing a prompt's template makes a new version (PUT /prompts/{promptId}),
-    which a read answers only once it is made the default by a second call
-    (PUT /prompts/{promptId}/makeDefault) that names the version's number,
-    found in GET /prompts/{promptId}/versions by the ID the update answered.
-    The runtime has no call after an update whose body takes a value found in
-    another call's answer; without it each sync would make another version.
-  portkey_prompt_partial: >-
-    As portkey_prompt: a changed partial is a new version that must be made
-    the default (PUT /prompts/partials/{promptPartialId}/makeDefault) by its
-    number.
-  portkey_integration_model_access: >-
-    One model in an integration's models (GET and PUT /integrations/{slug}/models,
-    {"models": [{slug, enabled, ...}]}): an element kind, but the generator names
-    the integration's {slug} path parameter and the model's own slug field
-    alike (spec field slug), and overrides.paramFields does not apply to
-    element kinds.
-  portkey_organisation_defaults: >-
-    The organisation's default guardrails are read and written at
-    /v2/admin/organisation/defaults, which the pinned spec does not describe
-    and which is outside the Connection's /v1 base URL.
-  portkey_workspace_security_settings: >-
-    A workspace's security_settings (35 permission flags), written by PUT
-    /admin/workspaces/{workspaceId} and read from its GET, are not in the
-    pinned spec's request or response schemas; the generator's match
-    (/admin/organisation/security-settings/...) is the organisation's, not a
-    workspace's.
+  # A changed prompt or partial is a new version, which a read answers only
+  # once it is made the default by its number: the update answers the new
+  # version's ID, and the list of versions has its number.
+  then:
+    /prompts/{promptId}:
+      method: PUT
+      path: /prompts/{promptId}/makeDefault
+      lookup: {path: "/prompts/{promptId}/versions", match: {id: "{answer.prompt_version_id}"}}
+      request: {version: "{found.prompt_version}"}
+      numbers: [version]
+    /prompts/partials/{promptPartialId}:
+      method: PUT
+      path: /prompts/partials/{promptPartialId}/makeDefault
+      lookup: {path: "/prompts/partials/{promptPartialId}/versions", match: {prompt_partial_version_id: "{answer.prompt_partial_version_id}"}}
+      request: {version: "{found.version}"}
+      numbers: [version]

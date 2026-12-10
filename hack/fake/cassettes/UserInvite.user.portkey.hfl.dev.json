@@ -8,23 +8,23 @@
       "body": "{\"email\":\"example-email\",\"role\":\"admin\",\"workspaces\":[]}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"accepted_at\":\"2000-01-01T00:00:00Z\",\"created_at\":\"2000-01-01T00:00:00Z\",\"email\":\"example-email\",\"expires_at\":\"2000-01-01T00:00:00Z\",\"id\":270000011,\"invited_by\":\"00000000-0000-0000-0000-000000000000\",\"object\":\"invite\",\"role\":\"admin\",\"status\":\"pending\"}\n"
+      "response": "{\"accepted_at\":\"2000-01-01T00:00:00Z\",\"created_at\":\"2000-01-01T00:00:00Z\",\"email\":\"example-email\",\"expires_at\":\"2000-01-01T00:00:00Z\",\"id\":270000013,\"invited_by\":\"00000000-0000-0000-0000-000000000000\",\"object\":\"invite\",\"role\":\"admin\",\"status\":\"pending\"}\n"
     },
     {
       "method": "GET",
-      "path": "/admin/users/invites/270000011",
+      "path": "/admin/users/invites/270000013",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"accepted_at\":\"2000-01-01T00:00:00Z\",\"created_at\":\"2000-01-01T00:00:00Z\",\"email\":\"example-email\",\"expires_at\":\"2000-01-01T00:00:00Z\",\"id\":270000011,\"invited_by\":\"00000000-0000-0000-0000-000000000000\",\"object\":\"invite\",\"role\":\"admin\",\"status\":\"pending\"}\n"
+      "response": "{\"accepted_at\":\"2000-01-01T00:00:00Z\",\"created_at\":\"2000-01-01T00:00:00Z\",\"email\":\"example-email\",\"expires_at\":\"2000-01-01T00:00:00Z\",\"id\":270000013,\"invited_by\":\"00000000-0000-0000-0000-000000000000\",\"object\":\"invite\",\"role\":\"admin\",\"status\":\"pending\"}\n"
     },
     {
       "method": "DELETE",
-      "path": "/admin/users/invites/270000011",
+      "path": "/admin/users/invites/270000013",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/admin/users/invites/270000011",
+      "path": "/admin/users/invites/270000013",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

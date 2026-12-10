@@ -1,0 +1,68 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# A workspace's security_settings: permission flags written by PUT
+# /admin/workspaces/{workspaceId} and read from its GET. The pinned spec's
+# schemas leave them out; the calls and field names are those
+# portkey-ai/portkey 0.4.0 sends. The write replaces the whole set, so the
+# flags the spec leaves out are sent as the read answers them. Deleting the
+# object leaves them as they are: abandon-only, since the runtime keeps no
+# previous values to restore.
+terraform:
+- portkey_workspace_security_settings
+kind: WorkspaceSecuritySettings
+group: workspace
+shape: settings
+params:
+  workspaceID:
+    type: string
+    placeholder: workspaceId
+fields:
+  membersViewLogs: {type: boolean}
+  managersUpdateWs: {type: boolean}
+  managersViewLogs: {type: boolean}
+  membersViewAllData: {type: boolean}
+  membersViewApiKeys: {type: boolean}
+  membersViewConfigs: {type: boolean}
+  membersViewPrompts: {type: boolean}
+  managersViewAllData: {type: boolean}
+  managersViewApiKeys: {type: boolean}
+  managersViewConfigs: {type: boolean}
+  managersViewPrompts: {type: boolean}
+  membersWriteApiKeys: {type: boolean}
+  membersWriteConfigs: {type: boolean}
+  membersWritePrompts: {type: boolean}
+  managersWriteApiKeys: {type: boolean}
+  managersWriteConfigs: {type: boolean}
+  managersWritePrompts: {type: boolean}
+  managersWriteWsUsers: {type: boolean}
+  membersViewAnalytics: {type: boolean}
+  managersViewAnalytics: {type: boolean}
+  membersViewGuardrails: {type: boolean}
+  managersViewGuardrails: {type: boolean}
+  membersViewLogMetadata: {type: boolean}
+  membersViewVirtualKeys: {type: boolean}
+  membersWriteGuardrails: {type: boolean}
+  managersViewLogMetadata: {type: boolean}
+  managersViewVirtualKeys: {type: boolean}
+  managersWriteGuardrails: {type: boolean}
+  managersWriteMcpServers: {type: boolean}
+  membersWriteVirtualKeys: {type: boolean}
+  managersWriteVirtualKeys: {type: boolean}
+  organisationAdminsViewLogs: {type: boolean}
+  managersWriteWsIntegrations: {type: boolean}
+  managersWriteWsMcpIntegrations: {type: boolean}
+  organisationAdminsViewLogMetadata: {type: boolean}
+envelope: security_settings
+bodyEnvelope: security_settings
+sample:
+  workspaceID: ws-security-example
+  membersViewLogs: true
+  managersViewLogs: true
+read:
+  method: GET
+  path: /admin/workspaces/{workspaceId}
+update:
+  method: PUT
+  path: /admin/workspaces/{workspaceId}
+  merge: true

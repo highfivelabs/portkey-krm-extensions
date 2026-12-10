@@ -8,18 +8,18 @@
       "body": "{\"role\":\"member\",\"scim_group_name\":\"Example Team\",\"workspace_id\":\"ws-example\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000013,\"role\":\"member\",\"workspace_id\":\"ws-example\"}\n"
+      "response": "{\"id\":270000015,\"role\":\"member\",\"workspace_id\":\"ws-example\"}\n"
     },
     {
       "method": "GET",
       "path": "/scim/workspaces",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"mappings\":[{\"id\":270000013,\"role\":\"member\",\"scim_group_name\":\"Example Team\",\"workspace_id\":\"ws-example\"}]}\n"
+      "response": "{\"mappings\":[{\"id\":270000015,\"role\":\"member\",\"scim_group_name\":\"Example Team\",\"workspace_id\":\"ws-example\"}]}\n"
     },
     {
       "method": "DELETE",
-      "path": "/scim/workspaces/270000013",
+      "path": "/scim/workspaces/270000015",
       "status": 204
     },
     {

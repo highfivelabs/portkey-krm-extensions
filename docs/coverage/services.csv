@@ -6,12 +6,12 @@ configs,1,0,1,100.0
 deployments,1,0,0,0.0
 egress-allowlist,1,0,0,0.0
 guardrails,2,0,1,50.0
-integrations,3,0,2,66.7
+integrations,3,0,3,100.0
 labels,1,0,0,0.0
 mcp-integrations,3,0,3,100.0
 mcp-servers,3,0,0,0.0
 policies,3,0,2,66.7
-prompts,3,0,0,0.0
+prompts,3,0,2,66.7
 providers,1,0,1,100.0
 secret-references,1,0,1,100.0
 virtual-keys,1,0,0,0.0

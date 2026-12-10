@@ -2,19 +2,19 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: promptpartials.prompt.portkey.hfl.dev
+  name: prompts.prompt.portkey.hfl.dev
   annotations:
-    hfl.dev/terraform: portkey_prompt_partial
-    hfl.dev/api-path: /prompts/partials/{promptPartialId}
-    hfl.dev/readiness: draft
+    hfl.dev/terraform: portkey_prompt
+    hfl.dev/api-path: /prompts/{promptId}
+    hfl.dev/readiness: fake
 spec:
   group: prompt.portkey.hfl.dev
   scope: Namespaced
   names:
-    kind: PromptPartial
-    listKind: PromptPartialList
-    plural: promptpartials
-    singular: promptpartial
+    kind: Prompt
+    listKind: PromptList
+    plural: prompts
+    singular: prompt
     categories:
     - hfl
     - portkey
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "PromptPartial: DRAFT for Terraform's portkey_prompt_partial, not reconciled (no controller runs for it). Open items: known blocker: As portkey_prompt: a changed partial is a new version that must be made the default (PUT /prompts/partials/{promptPartialId}/makeDefault) by its number.; fields from Terraform schema; confirm against API: content"
+        description: "Prompt: crud resource at /prompts/{promptId}. Terraform equivalent: portkey_prompt. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,21 +48,47 @@ spec:
           spec:
             type: object
             properties:
-              promptPartialId:
-                type: string
-                description: Fills {promptPartialId} in the API path.
-              content:
-                type: string
               name:
                 type: string
-              version_description:
-                type: string
-              workspace_id:
-                description: Required for Admin keys
+              collection_id:
+                description: UUID or slug of the collection
                 type: string
               string:
-                description: Prompt partial template in string format
+                description: Prompt template in string format
                 type: string
+              parameters:
+                description: Parameters for the prompt
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+              functions:
+                description: Functions for the prompt
+                type: array
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+              tools:
+                description: Tools for the prompt
+                type: array
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+              tool_choice:
+                description: Tool Choice for the prompt
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+              model:
+                description: The model to use for the prompt
+                type: string
+              virtual_key:
+                description: The virtual key to use for the prompt
+                type: string
+              version_description:
+                description: The description of the prompt version
+                type: string
+              template_metadata:
+                description: Metadata for the prompt
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -102,11 +128,17 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+            x-kubernetes-validations:
+            - rule: has(self.collection_id) || (has(self.fieldRefs) && 'collection_id' in self.fieldRefs) || (has(self.secretRefs) && 'collection_id' in self.secretRefs)
+              message: spec.collection_id is required (or set it from spec.fieldRefs.collection_id or spec.secretRefs.collection_id)
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: has(self.string) || (has(self.fieldRefs) && 'string' in self.fieldRefs) || (has(self.secretRefs) && 'string' in self.secretRefs)
+              message: spec.string is required (or set it from spec.fieldRefs.string or spec.secretRefs.string)
+            - rule: has(self.virtual_key) || (has(self.fieldRefs) && 'virtual_key' in self.fieldRefs) || (has(self.secretRefs) && 'virtual_key' in self.secretRefs)
+              message: spec.virtual_key is required (or set it from spec.fieldRefs.virtual_key or spec.secretRefs.virtual_key)
             required:
-            - content
-            - name
-            - promptPartialId
-            - string
+            - parameters
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -120,7 +152,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: created_at, prompt_partial_version_id, slug, status, updated_at, version"
               conditions:
                 type: array
                 items:
