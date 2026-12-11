@@ -64,6 +64,7 @@ spec:
                 type: string
               user_id:
                 type: string
+                description: Required when the key's sub-type is user.
               rate_limits:
                 nullable: true
                 type: array

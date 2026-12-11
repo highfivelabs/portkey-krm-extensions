@@ -58,8 +58,10 @@ spec:
                 - manager
               scim_group_id:
                 type: string
+                description: An existing group. Set this or scim_group_name.
               scim_group_name:
                 type: string
+                description: The group is created if missing. Set this or scim_group_id. Names shaped like auto-provisioned ones (ws-<name>-role-admin) aren't allowed.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

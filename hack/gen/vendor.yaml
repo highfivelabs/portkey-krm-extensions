@@ -160,6 +160,7 @@ describe:
     spec.rotation_policy: Automatic key rotation. Needs rotation_period or next_rotation_at, not both.
     spec.rotation_policy.key_transition_period_ms: 'How long the old key keeps working after a rotation, in milliseconds: at least 1800000 (30 minutes) and shorter than the rotation period.'
     spec.expires_at: When the key expires (ISO 8601), within any maximum lifetime the organization or workspace sets.
+    spec.user_id: Required when the key's sub-type is user.
   Guardrail:
     spec.checks: Required when the target is llm; optional for mcp_tools.
   Integration:
@@ -179,3 +180,13 @@ describe:
     spec.configurations.aws_role_arn: Required for assumedRole authentication.
     spec.configurations.vertex_project_id: Required for basic authentication.
     spec.configurations.vertex_service_account_json: Required for serviceAccount authentication.
+  ScimWorkspaceMapping:
+    spec.scim_group_id: An existing group. Set this or scim_group_name.
+    spec.scim_group_name: The group is created if missing. Set this or scim_group_id. Names shaped like auto-provisioned ones (ws-<name>-role-admin) aren't allowed.
+  SecretReference:
+    spec.allow_all_workspaces: Can't be true while allowed_workspaces is set.
+    spec.allowed_workspaces: 'Workspace UUIDs or slugs. Excludes allow_all_workspaces: true.'
+  UsageLimitsPolicy:
+    spec.alert_threshold: When to alert; keep it below credit_limit.
+    spec.workspace_id: ID or slug. Needed unless you authenticate with an API key.
+    spec.organisation_id: Needed unless you authenticate with an API key.

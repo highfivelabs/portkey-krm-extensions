@@ -83,6 +83,7 @@ spec:
               alert_threshold:
                 nullable: true
                 type: number
+                description: When to alert; keep it below credit_limit.
               periodic_reset:
                 nullable: true
                 type: string
@@ -91,8 +92,10 @@ spec:
                 - weekly
               workspace_id:
                 type: string
+                description: ID or slug. Needed unless you authenticate with an API key.
               organisation_id:
                 type: string
+                description: Needed unless you authenticate with an API key.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
