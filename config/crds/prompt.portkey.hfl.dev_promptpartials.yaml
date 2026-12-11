@@ -49,12 +49,10 @@ spec:
             type: object
             properties:
               workspace_id:
-                description: Required for Admin keys
                 type: string
               name:
                 type: string
               string:
-                description: Prompt partial template in string format
                 type: string
               version_description:
                 type: string

@@ -49,40 +49,31 @@ spec:
             type: object
             properties:
               organisation_id:
-                description: Organisation ID (optional; required when using org admin API key without workspace_id)
                 type: string
               workspace_id:
-                description: Workspace ID (optional; to create at workspace level)
                 type: string
               slug:
-                description: Optional slug; must be unique within organisation
                 type: string
               name:
-                description: Display name of the MCP integration
                 type: string
               description:
                 nullable: true
                 type: string
               configurations:
-                description: Auth/config key-value pairs (e.g. headers, client credentials)
                 type: object
                 properties:
                   custom_headers:
-                    description: Custom headers to send to the MCP server.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
                   passthrough_header:
-                    description: Headers to pass through from the incoming request to the MCP server.
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
               tags:
-                description: Key-value tags to attach to the MCP integration. Keys may contain only alphanumeric characters, underscores and hyphens.
                 nullable: true
                 type: object
                 additionalProperties:
                   type: string
               url:
-                description: MCP server URL
                 type: string
               auth_type:
                 type: string
@@ -96,37 +87,18 @@ spec:
                 - http
                 - sse
               secret_mappings:
-                description: Dynamically resolve secrets from secret references at runtime. Valid target_field values are "configurations.<field>" (e.g. "configurations.oauth_metadata"). Each target_field must be unique.
                 type: array
                 items:
                   type: object
                   properties:
                     target_field:
-                      description: 'The field on the entity to populate from the secret reference. Must be unique within the array.
-
-                        - **Integrations**: `key` or `configurations.<field>` (e.g. `configurations.aws_secret_access_key`)
-
-                        - **Virtual Keys**: `key` or `model_config.<field>` (e.g. `model_config.awsSecretAccessKey`)
-
-                        - **MCP Integrations**: `configurations.<field>` (e.g. `configurations.oauth_metadata`)
-
-                        '
                       type: string
                     secret_reference_id:
-                      description: UUID or slug of the secret reference. Must belong to the same organisation and be accessible by the workspace.
                       type: string
                     secret_key:
-                      description: Override the secret_key defined on the secret reference. Use to pick a specific key from a multi-value secret.
                       nullable: true
                       type: string
                     value_format:
-                      description: 'Format of the secret value.
-
-                        - `string`: The secret value is treated as a plain string.
-
-                        - `json`: The secret value is parsed as JSON before being applied to the target field. Use this when the target field expects a structured object (e.g. `configurations.oauth_metadata`).
-
-                        '
                       nullable: true
                       type: string
                       enum:
