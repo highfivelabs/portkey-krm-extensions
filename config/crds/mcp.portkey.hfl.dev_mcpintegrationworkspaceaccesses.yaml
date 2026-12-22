@@ -49,6 +49,7 @@ spec:
             type: object
             properties:
               id:
+                description: Workspace ID or slug
                 type: string
               enabled:
                 type: boolean
