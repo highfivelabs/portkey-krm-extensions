@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/metadata-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_metadata_schema_enforcements\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/metadata-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_metadata_schema_enforcements\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/enforcements/metadata-schema",
+      "body": "{\"user_key_metadata\":1}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_metadata_schema_enforcements\",\"user_key_metadata\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/metadata-schema",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_metadata_schema_enforcements\",\"user_key_metadata\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/enforcements/metadata-schema",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_metadata_schema_enforcements\",\"user_key_metadata\":1}\n"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "body": "{\"jwks_url\":\"https://idp.example.com/.well-known/jwks.json\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"https://idp.example.com/.well-known/jwks.json\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"https://idp.example.com/.well-known/jwks.json\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"https://idp.example.com/.well-known/jwks.json\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "body": "{\"jwks_url\":\"changed-jwks_url\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"changed-jwks_url\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"changed-jwks_url\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "body": "{\"jwks_url\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"hfl-live-drift\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"hfl-live-drift\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "body": "{\"jwks_url\":\"changed-jwks_url\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"changed-jwks_url\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"changed-jwks_url\",\"object\":\"organisation_jwt_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings/jwt",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"jwks_url\":\"changed-jwks_url\",\"object\":\"organisation_jwt_settings\"}\n"
+    }
+  ]
+}

@@ -21,6 +21,17 @@ specs:
 overrides:
   # API resources Terraform has no type for.
   apiKinds:
+    /admin/organisation/auth-settings: OrganisationAuthSettings
+    /admin/organisation/auth-settings/jwt: OrganisationJwtSettings
+    /admin/organisation/auth-settings/scim: OrganisationScimSettings
+    /admin/organisation/enforcements/data-plane: OrganisationGatewayEnforcement
+    /admin/organisation/enforcements/log-exports: OrganisationLogExportEnforcement
+    /admin/organisation/enforcements/metadata-schema: OrganisationMetadataEnforcement
+    /admin/organisation/enforcements/user-api-key: OrganisationUserApiKeyEnforcement
+    /admin/organisation/security-settings/data-plane: OrganisationGatewaySecurity
+    /admin/organisation/security-settings/encryption: OrganisationEncryption
+    /admin/organisation/security-settings/permissions: OrganisationPermissions
+    /admin/organisation/settings: OrganisationSettings
     /admin/users/{userId}: User
     /deployments/{deploymentId}: GatewayDeployment
     /egress-allowlist/{egressAllowlistId}: EgressAllowlistEntry
@@ -33,6 +44,17 @@ overrides:
     /prompts/{promptId}/versions/{versionId}: PromptVersionLabel
     /virtual-keys/{slug}: VirtualKey
   apiSamples:
+    /admin/organisation/auth-settings: {is_social_enabled: false, disable_auto_provision_user: true}
+    /admin/organisation/auth-settings/jwt: {jwks_url: 'https://idp.example.com/.well-known/jwks.json'}
+    /admin/organisation/auth-settings/scim: {scim_enabled: true, writeSecretRef: {name: portkey-scim}}
+    /admin/organisation/enforcements/data-plane: {cache_ttl: 3600}
+    /admin/organisation/enforcements/log-exports: {denied_fields: [request, response]}
+    /admin/organisation/enforcements/metadata-schema: {user_key_metadata: 1}
+    /admin/organisation/enforcements/user-api-key: {user_api_key_count: 5}
+    /admin/organisation/security-settings/data-plane: {blockInlineConfig: true}
+    /admin/organisation/security-settings/encryption: {encryption_settings: {region: us-east-1, key_arn: 'arn:aws:kms:us-east-1:123456789012:key/example'}}
+    /admin/organisation/security-settings/permissions: {membersViewLogs: false}
+    /admin/organisation/settings: {name: Example}
     /admin/users/{userId}: {role: member}
     /deployments/{deploymentId}: {name: prod-gateway, type: production, auth_settings: {gateway_base_url: 'https://gateway.example.com'}, writeSecretRef: {name: prod-gateway-auth}}
     /egress-allowlist/{egressAllowlistId}: {domain: api.example.com}
@@ -50,6 +72,9 @@ overrides:
     /labels/{labelId}: [organisation_id]
   # What Portkey answers once has to have somewhere to go.
   validations:
+    /admin/organisation/auth-settings/scim:
+    - rule: has(self.writeSecretRef) || !has(self.scim_enabled) || !self.scim_enabled
+      message: spec.writeSecretRef is required to enable SCIM, because Portkey shows its token only once
     /deployments/{deploymentId}:
     - rule: has(self.writeSecretRef)
       message: spec.writeSecretRef is required, because Portkey shows the gateway's token only once
@@ -58,6 +83,8 @@ overrides:
     /deployments/{deploymentId}: Deleting it archives the deployment, and its gateway loses its configuration.
     /virtual-keys/{slug}: Deleting the key stops every request that names it, and its provider key is not kept.
   compare:
+    /admin/organisation/enforcements/log-exports: {denied_fields: unordered}
+    /admin/organisation/enforcements/user-api-key: {user_api_key_auto_create_scopes: unordered}
     /deployments/{deploymentId}: {auth_settings.workspaces_allowed: unordered, auth_settings.jwt_subs_allowed: unordered}
     /policies/access/{accessPolicyId}: {subjects: unordered, targets: unordered}
   # Portkey's spec is OpenAI's plus its own control plane. Only the control
@@ -114,6 +141,10 @@ overrides:
     /prompts/{promptId}/versions/{versionId}: {promptId: promptID, versionId: versionID}
   # A provider lives in a workspace, which every call names.
   extraFields:
+    # Numbers the spec also lets be words or -1, and a read answers as numbers.
+    /admin/organisation/enforcements/user-api-key:
+      user_api_key_count: {type: integer}
+      user_api_key_rotation_period: {type: integer}
     # A config without a name and a config is refused (the spec marks
     # neither required; portkey_config requires both).
     /configs/{slug}:
@@ -134,6 +165,7 @@ overrides:
   readable:
     /configs/{slug}: [name]
     # Read in another shape, which hooks.go puts in the spec's.
+    /admin/organisation/security-settings/encryption: [encryption_settings]
     /guardrails/{guardrailId}/mcp-servers: [mcp_servers]
     /mcp-servers/{mcpServerId}/capabilities: [capabilities]
     /mcp-servers/{mcpServerId}/user-access: [user_access]
@@ -157,6 +189,7 @@ overrides:
   # Credentials a read answers masked or not at all.
   writeOnly:
     # Taken by the write in another form, or not answered by the read.
+    /admin/organisation/auth-settings: [sso_settings.client_secret, sso_settings.jwks]
     /prompts/{promptId}: [is_raw_template, patch]
     /integrations/{slug}: [configurations]
     /mcp-integrations/{mcpIntegrationId}: [configurations]
@@ -164,6 +197,7 @@ overrides:
     /virtual-keys/{slug}: [key, provider, apiVersion, resourceName, deploymentName, deploymentConfig, workspace_id, rate_limits, usage_limits.next_usage_reset_at]
   # Answered once, by the create.
   secretOutputs:
+    /admin/organisation/auth-settings/scim: [scim_token]
     /api-keys/{id}: [key]
     /deployments/{deploymentId}: [client_auth, credentials.username, credentials.password]
   # One workspace's (or model's) entry in an integration's access lists, as
@@ -227,6 +261,29 @@ describe:
   McpServerUserAccess:
     spec.default_user_access: For everyone without an entry of their own.
     spec.user_access: Those who get an entry of their own. One that is not here is left as it is.
+  OrganisationAuthSettings:
+    spec.is_email_enabled: Turning a way to sign in off keeps out everyone who has no other.
+    spec.sso_settings.client_secret: Never read back, so a secret changed elsewhere is not seen. Set it with secretRefs, as sso_settings.client_secret.
+    spec.sso_settings.jwks: Never read back, so keys changed elsewhere are not seen.
+  OrganisationEncryption:
+    spec.encryption_settings: Portkey has to be able to use the key before this is set. Taking it out of the spec leaves it as it is.
+  OrganisationGatewayEnforcement:
+    spec.cache_ttl: In seconds, 60 or more.
+    spec.debug_log: 1 or 0, for workspaces that do not set it themselves.
+    spec.disable_portkey_gateway: 1 stops Portkey's own gateway for the whole organisation, leaving only self-hosted ones. 0 lets it run.
+  OrganisationJwtSettings:
+    spec.jwks: Public keys only, one of them RS256. Set this or jwks_url.
+  OrganisationLogExportEnforcement:
+    spec.denied_fields: The whole list. An empty one leaves nothing out of exports.
+  OrganisationMetadataEnforcement:
+    spec.user_key_metadata: 1 or 0. With 0, user_key_metadata_override is off too.
+    spec.user_key_metadata_override: 1 or 0.
+  OrganisationScimSettings:
+    spec.scim_enabled: Enabling SCIM makes a token, written to writeSecretRef. Disabling it ends the token and everything that signs in with it. Where SCIM is on already, no token is made.
+    spec.use_only_scim: Keeps out everyone SCIM did not add.
+  OrganisationUserApiKeyEnforcement:
+    spec.user_api_key_count: Keys for each user; -1 for no limit. Portkey refuses fewer than someone already has.
+    spec.user_api_key_rotation_period: In days, 1 to 365.
   PromptVersionLabel:
     spec.label_id: A Label's ID. Portkey has no way to take a label off a version, so deleting this object leaves it.
   User:

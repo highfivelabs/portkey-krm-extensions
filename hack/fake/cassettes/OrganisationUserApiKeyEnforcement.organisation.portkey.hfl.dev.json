@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/user-api-key",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_user_api_key_enforcements\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/user-api-key",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_user_api_key_enforcements\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/enforcements/user-api-key",
+      "body": "{\"user_api_key_count\":5}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_user_api_key_enforcements\",\"user_api_key_count\":5}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/user-api-key",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_user_api_key_enforcements\",\"user_api_key_count\":5}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/enforcements/user-api-key",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_user_api_key_enforcements\",\"user_api_key_count\":5}\n"
+    }
+  ]
+}

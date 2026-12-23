@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/data-plane",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_data_plane_enforcements\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/data-plane",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_data_plane_enforcements\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/enforcements/data-plane",
+      "body": "{\"cache_ttl\":3600}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_ttl\":3600,\"object\":\"organisation_data_plane_enforcements\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/data-plane",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_ttl\":3600,\"object\":\"organisation_data_plane_enforcements\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/enforcements/data-plane",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_ttl\":3600,\"object\":\"organisation_data_plane_enforcements\"}\n"
+    }
+  ]
+}

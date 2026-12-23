@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/organisation/security-settings/data-plane",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_data_plane_security_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/security-settings/data-plane",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_data_plane_security_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/security-settings/data-plane",
+      "body": "{\"blockInlineConfig\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"blockInlineConfig\":true,\"object\":\"organisation_data_plane_security_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/security-settings/data-plane",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"blockInlineConfig\":true,\"object\":\"organisation_data_plane_security_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/security-settings/data-plane",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"blockInlineConfig\":true,\"object\":\"organisation_data_plane_security_settings\"}\n"
+    }
+  ]
+}
