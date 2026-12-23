@@ -49,7 +49,7 @@ spec:
             properties:
               scim_enabled:
                 type: boolean
-                description: Enabling SCIM makes a token, written to writeSecretRef. Disabling it ends the token and everything that signs in with it. Where SCIM is on already, no token is made.
+                description: Enabling SCIM makes a token, written to writeSecretRef. Disabling it ends the token and everything that signs in with it. Where SCIM is on already, no token is made. Deleting this object deletes the Secret, and SCIM stays on.
               scim_settings:
                 nullable: true
                 type: object

@@ -87,6 +87,7 @@ spec:
                     type: object
                     additionalProperties:
                       type: string
+                    description: The whole mapping. A sub taken out of it is no longer allowed, nor is its workspace, unless something else in the spec allows them.
               tags:
                 nullable: true
                 type: object

@@ -179,7 +179,9 @@ SCIM's users. Keep another way in until the new one works.
 
 Enabling SCIM needs a Secret in `spec.writeSecretRef`, because Portkey shows
 the token only once. Where SCIM is on already no token is made: disable it and
-enable it again to get one, which ends the old one.
+enable it again to get one, which ends the old one. Deleting the object
+deletes the Secret too, while SCIM stays on, so copy the token to where your
+identity provider keeps it first.
 
 ## Not covered
 

@@ -253,6 +253,7 @@ describe:
   GatewayDeployment:
     spec.auth_settings.workspaces_allowed: The whole list; an empty one lets the deployment serve every workspace.
     spec.auth_settings.jwt_subs_allowed: The whole list. Subs in jwt_sub_workspace_mapping are allowed too, and need not be here.
+    spec.auth_settings.jwt_sub_workspace_mapping: The whole mapping. A sub taken out of it is no longer allowed, nor is its workspace, unless something else in the spec allows them.
     spec.is_default: One deployment is always the default. To change it, set this on the new one instead of unsetting it here.
   GuardrailMcpServers:
     spec.mcp_servers: By MCP server ID, and the whole set. A server that is not here loses this guardrail. The guardrail's target has to be mcp_tools.
@@ -279,7 +280,7 @@ describe:
     spec.user_key_metadata: 1 or 0. With 0, user_key_metadata_override is off too.
     spec.user_key_metadata_override: 1 or 0.
   OrganisationScimSettings:
-    spec.scim_enabled: Enabling SCIM makes a token, written to writeSecretRef. Disabling it ends the token and everything that signs in with it. Where SCIM is on already, no token is made.
+    spec.scim_enabled: Enabling SCIM makes a token, written to writeSecretRef. Disabling it ends the token and everything that signs in with it. Where SCIM is on already, no token is made. Deleting this object deletes the Secret, and SCIM stays on.
     spec.use_only_scim: Keeps out everyone SCIM did not add.
   OrganisationUserApiKeyEnforcement:
     spec.user_api_key_count: Keys for each user; -1 for no limit. Portkey refuses fewer than someone already has.
