@@ -100,7 +100,7 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 			if c.drift == "encryption_settings" {
 				drift, _, _ = strings.Cut(drift, ".") // either of its two fields
 			}
-			if drift != c.drift && !(c.drift == "targets" && strings.HasPrefix(drift, "targets")) {
+			if drift != c.drift && (c.drift != "targets" || !strings.HasPrefix(drift, "targets")) {
 				t.Errorf("drift %q, want %q, in %v", drift, c.drift, got)
 			}
 		})

@@ -114,7 +114,7 @@ func (t *exchangeTransport) project(method string, data []byte) ([]byte, error) 
 	}
 	seen, err := object(data)
 	if err != nil {
-		return nil, fmt.Errorf("Portkey's answer: %w", err)
+		return nil, fmt.Errorf("reading Portkey's answer: %w", err)
 	}
 	t.seen = seen
 	if t.answer == nil {
