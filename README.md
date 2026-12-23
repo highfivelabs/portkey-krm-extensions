@@ -12,8 +12,10 @@ policies, self-hosted gateways, labels, users and virtual keys. Portkey
 publishes no Kubernetes operator.
 
 By the numbers: `portkey-ai/portkey` 0.4.0 has 23 resources. Of this
-repository's **34 kinds**, 23 stand in for all 23 of them; the other 11 are for
-API resources it has no type for. `docs/coverage` counts the whole API.
+repository's **45 kinds**, 23 stand in for all 23 of them; the other 22 are for
+API resources it has no type for. `docs/coverage` counts the whole API: every
+resource has a kind. A test asks for one, or for a reason in
+`docs/coverage/priority.csv`, when a new spec adds a resource.
 
 **Readiness:** every kind is `fake`: proven against the fake API built from
 `types.yaml` (`TestEveryKindOnFake`, and the rehearsal cassettes in
@@ -151,6 +153,35 @@ the entries they name, and leave them as they are when the object is deleted.
 `GatewayDeployment` is what its gateway gets its configuration from, and a
 `VirtualKey` holds a key Portkey never shows again. Each is deleted at Portkey
 only if the object carries `krm.hfl.dev/deletion-policy: delete`.
+
+## Organisation settings
+
+| Kind (`organisation.portkey.hfl.dev/v1alpha1`) | What it sets |
+| --- | --- |
+| `OrganisationSettings` | Name, time zone and the gateway addresses the dashboard shows |
+| `OrganisationAuthSettings` | How people sign in, SSO among it |
+| `OrganisationJwtSettings` | The keys that JWT bearer tokens are checked with |
+| `OrganisationScimSettings` | SCIM, and whether only its users may sign in |
+| `OrganisationPermissions` | What managers and members may see and change |
+| `OrganisationEncryption` | The KMS key Portkey encrypts with |
+| `OrganisationGatewaySecurity` | Whether requests may carry a config of their own |
+| `OrganisationGatewayEnforcement` | Cache lifetime, debug logs, and Portkey's own gateway |
+| `OrganisationMetadataEnforcement` | The metadata users' API keys must have |
+| `OrganisationUserApiKeyEnforcement` | How many API keys users have, and for how long |
+| `OrganisationLogExportEnforcement` | What log exports leave out |
+
+Each is one for the whole organisation, so make one object of each at most.
+Only the fields in the spec are set. Deleting the object leaves the settings as
+they are, and does not bring earlier ones back: note them down first.
+
+Some can keep people out: turning off the way they sign in, or allowing only
+SCIM's users. Keep another way in until the new one works.
+
+Enabling SCIM needs a Secret in `spec.writeSecretRef`, because Portkey shows
+the token only once. Where SCIM is on already no token is made: disable it and
+enable it again to get one, which ends the old one. Deleting the object
+deletes the Secret too, while SCIM stays on, so copy the token to where your
+identity provider keeps it first.
 
 ## Not covered
 

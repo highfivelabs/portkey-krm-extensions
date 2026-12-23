@@ -19,11 +19,12 @@ func TestEveryKindOnFake(t *testing.T) {
 }
 
 // fakeHooks are the hooks the fake API can do without harm. It answers these
-// two kinds as they were sent, with the fields Portkey answers instead beside
+// kinds as they were sent, with the fields Portkey answers instead beside
 // them, holding examples: hooks_test.go has them in Portkey's shapes.
 func fakeHooks() map[string][]reconciler.Hook {
 	hooks := maps.Clone(Hooks)
 	delete(hooks, "McpServerCapabilities")
+	delete(hooks, "OrganisationEncryption")
 	delete(hooks, "PromptVersionLabel")
 	return hooks
 }

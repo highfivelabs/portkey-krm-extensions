@@ -79,6 +79,14 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 		{"user on the next page", "McpServerUserAccess", `{"user_access":[{"user_id":"u9","enabled":true}]}`,
 			`{"data":[{"user_id":"u1","enabled":false}],"has_more":true}`, ""},
 
+		{"sign-in as 1 and 0", "OrganisationAuthSettings", `{"is_sso_enabled":true,"is_social_enabled":false,"sso_settings":{"type":"oidc","client_secret":"s"}}`,
+			`{"is_sso_enabled":1,"is_social_enabled":0,"sso_settings":{"type":"oidc","client_secret":"***"}}`, ""},
+		{"sign-in turned on elsewhere", "OrganisationAuthSettings", `{"is_social_enabled":false}`, `{"is_social_enabled":1}`, "is_social_enabled"},
+		{"sign-in never set", "OrganisationAuthSettings", `{"is_social_enabled":false}`, `{"is_social_enabled":null}`, "is_social_enabled"},
+		{"encryption", "OrganisationEncryption", `{"encryption_settings":{"region":"r","key_arn":"k"}}`, `{"type":"kms_envelope","region":"r","key_arn":"k"}`, ""},
+		{"no encryption", "OrganisationEncryption", `{"encryption_settings":{"region":"r","key_arn":"k"}}`, `{"type":null,"region":null,"key_arn":null}`, "encryption_settings"},
+		{"SCIM only", "OrganisationScimSettings", `{"scim_enabled":true,"use_only_scim":true}`, `{"scim_enabled":true,"use_only_scim":1}`, ""},
+
 		{"label", "PromptVersionLabel", `{"label_id":"` + id1 + `"}`, `{"prompt_version_label_id":"` + id1 + `"}`, ""},
 		{"another label", "PromptVersionLabel", `{"label_id":"` + id1 + `"}`, `{"prompt_version_label_id":"` + id2 + `"}`, "label_id"},
 		{"key's secret by slug", "VirtualKey", `{"secret_mappings":[{"target_field":"key","secret_reference_id":"vault"}]}`,
@@ -89,6 +97,9 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 			got, _ := call(t, c.kind, spec, http.MethodGet, c.answer)
 			k := kindOf(t, c.kind)
 			drift := reconciler.Drift(spec, reconciler.Normalize(k, spec, got), k.IsWriteOnly)
+			if c.drift == "encryption_settings" {
+				drift, _, _ = strings.Cut(drift, ".") // either of its two fields
+			}
 			if drift != c.drift && (c.drift != "targets" || !strings.HasPrefix(drift, "targets")) {
 				t.Errorf("drift %q, want %q, in %v", drift, c.drift, got)
 			}
@@ -168,6 +179,23 @@ func TestMaskedTokenIsNotKept(t *testing.T) {
 		if (got["client_auth"] != nil) != kept || (got["credentials"] != nil) != kept {
 			t.Errorf("%s: %v, want the token kept: %v", method, got, kept)
 		}
+	}
+}
+
+// SCIM is enabled once: enabling it again could make another token.
+func TestScimIsEnabledOnce(t *testing.T) {
+	for now, want := range map[string]string{
+		`{"scim_enabled":true}`:  `{"use_only_scim":true}`,
+		`{"scim_enabled":false}`: `{"scim_enabled":true,"use_only_scim":true}`,
+	} {
+		_, sent := call(t, "OrganisationScimSettings", decode(t, `{"scim_enabled":true,"use_only_scim":true}`), http.MethodPut, now)
+		if !reflect.DeepEqual(sent, decode(t, want)) {
+			t.Errorf("SCIM is %s: sent %v, want %s", now, sent, want)
+		}
+	}
+	got, _ := call(t, "OrganisationScimSettings", decode(t, `{"scim_enabled":true}`), http.MethodPut, `{"scim_enabled":true,"scim_token":"abc"}`)
+	if got["scim_token"] != "abc" {
+		t.Errorf("the token is lost: %v", got)
 	}
 }
 

@@ -985,6 +985,215 @@ kinds:
     has_more: true
     total: 1
   readiness: fake
+- kind: OrganisationAuthSettings
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationauthsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/auth-settings
+  update:
+    method: PUT
+    path: /admin/organisation/auth-settings
+  writeOnly:
+  - sso_settings.client_secret
+  - sso_settings.jwks
+  terraform: []
+  sample:
+    is_social_enabled: false
+    disable_auto_provision_user: true
+    oauth_pattern: example-oauth-pattern
+  serverFields:
+    object: organisation_auth_settings
+  readiness: fake
+- kind: OrganisationEncryption
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationencryptions
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/security-settings/encryption
+  update:
+    method: PUT
+    path: /admin/organisation/security-settings/encryption
+  terraform: []
+  sample:
+    encryption_settings:
+      region: us-east-1
+      key_arn: arn:aws:kms:us-east-1:123456789012:key/example
+  serverFields:
+    key_arn: example-key-arn
+    multi_region: true
+    object: organisation_encryption_settings
+    provider: aws
+    region: example-region
+    type: kms_envelope
+  readiness: fake
+- kind: OrganisationGatewayEnforcement
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationgatewayenforcements
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/enforcements/data-plane
+  update:
+    method: PUT
+    path: /admin/organisation/enforcements/data-plane
+  terraform: []
+  sample:
+    cache_ttl: 3600
+  serverFields:
+    object: organisation_data_plane_enforcements
+  readiness: fake
+- kind: OrganisationGatewaySecurity
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationgatewaysecurities
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/security-settings/data-plane
+  update:
+    method: PUT
+    path: /admin/organisation/security-settings/data-plane
+  terraform: []
+  sample:
+    blockInlineConfig: true
+  serverFields:
+    object: organisation_data_plane_security_settings
+  readiness: fake
+- kind: OrganisationJwtSettings
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationjwtsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/auth-settings/jwt
+  update:
+    method: PUT
+    path: /admin/organisation/auth-settings/jwt
+  terraform: []
+  sample:
+    jwks_url: https://idp.example.com/.well-known/jwks.json
+  serverFields:
+    object: organisation_jwt_settings
+  readiness: fake
+- kind: OrganisationLogExportEnforcement
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationlogexportenforcements
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/enforcements/log-exports
+  update:
+    method: PUT
+    path: /admin/organisation/enforcements/log-exports
+  compare:
+    denied_fields: unordered
+  terraform: []
+  sample:
+    denied_fields:
+    - request
+    - response
+  serverFields:
+    object: organisation_log_export_enforcements
+  readiness: fake
+- kind: OrganisationMetadataEnforcement
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationmetadataenforcements
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/enforcements/metadata-schema
+  update:
+    method: PUT
+    path: /admin/organisation/enforcements/metadata-schema
+  terraform: []
+  sample:
+    user_key_metadata: 1
+  serverFields:
+    object: organisation_metadata_schema_enforcements
+  readiness: fake
+- kind: OrganisationPermissions
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationpermissionses
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/security-settings/permissions
+  update:
+    method: PUT
+    path: /admin/organisation/security-settings/permissions
+  terraform: []
+  sample:
+    membersViewLogs: false
+  serverFields:
+    object: organisation_security_permissions
+  readiness: fake
+- kind: OrganisationScimSettings
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationscimsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/auth-settings/scim
+  update:
+    method: PUT
+    path: /admin/organisation/auth-settings/scim
+  terraform: []
+  sample:
+    scim_enabled: true
+    writeSecretRef:
+      name: portkey-scim
+  serverFields:
+    object: organisation_scim_settings
+  secretOutputs:
+  - scim_token
+  readiness: fake
+- kind: OrganisationSettings
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/settings
+  update:
+    method: PUT
+    path: /admin/organisation/settings
+  terraform: []
+  sample:
+    name: Example
+  serverFields:
+    object: organisation_settings
+  readiness: fake
+- kind: OrganisationUserApiKeyEnforcement
+  group: organisation.portkey.hfl.dev
+  version: v1alpha1
+  plural: organisationuserapikeyenforcements
+  shape: settings
+  read:
+    method: GET
+    path: /admin/organisation/enforcements/user-api-key
+  update:
+    method: PUT
+    path: /admin/organisation/enforcements/user-api-key
+  compare:
+    user_api_key_auto_create_scopes: unordered
+  terraform: []
+  sample:
+    user_api_key_count: 5
+  serverFields:
+    object: organisation_user_api_key_enforcements
+  readiness: fake
 - kind: PromptVersionLabel
   group: prompt.portkey.hfl.dev
   version: v1alpha1

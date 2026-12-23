@@ -1,0 +1,95 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/organisation/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/settings",
+      "body": "{\"name\":\"Example\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"Example\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"Example\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"Example\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/settings",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"changed-name\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"changed-name\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/settings",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"hfl-live-drift\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"hfl-live-drift\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/settings",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"changed-name\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"changed-name\",\"object\":\"organisation_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"changed-name\",\"object\":\"organisation_settings\"}\n"
+    }
+  ]
+}

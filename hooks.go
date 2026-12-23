@@ -23,15 +23,18 @@ import (
 // it takes them: each puts the answer in the spec's shape, so that drift is
 // compared like with like.
 var Hooks = map[string][]reconciler.Hook{
-	"AccessPolicy":          {accessPolicy},
-	"GatewayDeployment":     {gatewayDeployment},
-	"GuardrailMcpServers":   {guardrailServers},
-	"Label":                 {label},
-	"McpServer":             {mcpServer},
-	"McpServerCapabilities": {pagedEntries("capabilities", "name", "type")},
-	"McpServerUserAccess":   {pagedEntries("user_access", "user_id")},
-	"PromptVersionLabel":    {promptVersion},
-	"VirtualKey":            {virtualKey},
+	"AccessPolicy":             {accessPolicy},
+	"GatewayDeployment":        {gatewayDeployment},
+	"GuardrailMcpServers":      {guardrailServers},
+	"Label":                    {label},
+	"McpServer":                {mcpServer},
+	"McpServerCapabilities":    {pagedEntries("capabilities", "name", "type")},
+	"McpServerUserAccess":      {pagedEntries("user_access", "user_id")},
+	"OrganisationAuthSettings": {onOffs("is_email_enabled", "is_social_enabled", "is_sso_enabled", "disable_auto_provision_user")},
+	"OrganisationEncryption":   {encryptionKey},
+	"OrganisationScimSettings": {scimOnce, onOffs("use_only_scim", "use_only_scim_org")},
+	"PromptVersionLabel":       {promptVersion},
+	"VirtualKey":               {virtualKey},
 }
 
 // accessPolicy: a workspace, server or provider may be named by its slug, and
@@ -234,6 +237,40 @@ func onOff(want, got map[string]any, fields ...string) {
 			got[f] = false
 		}
 	}
+}
+
+// onOffs are fields set to true or false and answered as 1 or 0.
+func onOffs(fields ...string) reconciler.Hook {
+	return func(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
+		exchange{answer: func(_ string, settings map[string]any) error {
+			onOff(body, settings, fields...)
+			return nil
+		}}.with(api)
+		return nil
+	}
+}
+
+// encryptionKey: the key is set in encryption_settings and answered beside it.
+func encryptionKey(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, _ map[string]any) error {
+	exchange{answer: func(_ string, settings map[string]any) error {
+		if arn, answered := settings["key_arn"]; answered {
+			settings["encryption_settings"] = map[string]any{"key_arn": arn, "region": settings["region"]}
+		}
+		return nil
+	}}.with(api)
+	return nil
+}
+
+// scimOnce: enabling SCIM makes a token, so an update for another setting does
+// not enable it again.
+func scimOnce(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, _ map[string]any) error {
+	exchange{update: func(body, seen map[string]any) error {
+		if len(body) > 1 && body["scim_enabled"] == true && seen["scim_enabled"] == true {
+			delete(body, "scim_enabled")
+		}
+		return nil
+	}}.with(api)
+	return nil
 }
 
 // guardrailServers: the servers are set as an object by ID, and read as a

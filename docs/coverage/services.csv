@@ -1,5 +1,5 @@
 service,resources_total,resources_official,resources_ours_beyond,pct_covered
-admin,15,0,4,26.7
+admin,15,0,15,100.0
 api-keys,1,0,1,100.0
 collections,1,0,1,100.0
 configs,1,0,1,100.0

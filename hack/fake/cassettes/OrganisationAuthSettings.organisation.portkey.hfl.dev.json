@@ -1,0 +1,95 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings",
+      "body": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"example-oauth-pattern\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"example-oauth-pattern\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"example-oauth-pattern\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"example-oauth-pattern\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings",
+      "body": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"changed-oauth_pattern\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"changed-oauth_pattern\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"changed-oauth_pattern\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings",
+      "body": "{\"oauth_pattern\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"hfl-live-drift\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"hfl-live-drift\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings",
+      "body": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"changed-oauth_pattern\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"changed-oauth_pattern\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/auth-settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"changed-oauth_pattern\",\"object\":\"organisation_auth_settings\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/auth-settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"disable_auto_provision_user\":true,\"is_social_enabled\":false,\"oauth_pattern\":\"changed-oauth_pattern\",\"object\":\"organisation_auth_settings\"}\n"
+    }
+  ]
+}

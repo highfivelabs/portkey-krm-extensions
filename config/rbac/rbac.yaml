@@ -53,7 +53,18 @@ rules:
   - mcpservercapabilitieses
   - mcpservers
   - mcpserveruseraccesses
+  - organisationauthsettingses
   - organisationdefaultses
+  - organisationencryptions
+  - organisationgatewayenforcements
+  - organisationgatewaysecurities
+  - organisationjwtsettingses
+  - organisationlogexportenforcements
+  - organisationmetadataenforcements
+  - organisationpermissionses
+  - organisationscimsettingses
+  - organisationsettingses
+  - organisationuserapikeyenforcements
   - promptcollections
   - promptpartials
   - prompts
@@ -114,7 +125,18 @@ rules:
   - mcpservercapabilitieses/status
   - mcpservers/status
   - mcpserveruseraccesses/status
+  - organisationauthsettingses/status
   - organisationdefaultses/status
+  - organisationencryptions/status
+  - organisationgatewayenforcements/status
+  - organisationgatewaysecurities/status
+  - organisationjwtsettingses/status
+  - organisationlogexportenforcements/status
+  - organisationmetadataenforcements/status
+  - organisationpermissionses/status
+  - organisationscimsettingses/status
+  - organisationsettingses/status
+  - organisationuserapikeyenforcements/status
   - promptcollections/status
   - promptpartials/status
   - prompts/status
@@ -173,7 +195,18 @@ rules:
   - mcpservercapabilitieses/finalizers
   - mcpservers/finalizers
   - mcpserveruseraccesses/finalizers
+  - organisationauthsettingses/finalizers
   - organisationdefaultses/finalizers
+  - organisationencryptions/finalizers
+  - organisationgatewayenforcements/finalizers
+  - organisationgatewaysecurities/finalizers
+  - organisationjwtsettingses/finalizers
+  - organisationlogexportenforcements/finalizers
+  - organisationmetadataenforcements/finalizers
+  - organisationpermissionses/finalizers
+  - organisationscimsettingses/finalizers
+  - organisationsettingses/finalizers
+  - organisationuserapikeyenforcements/finalizers
   - promptcollections/finalizers
   - promptpartials/finalizers
   - prompts/finalizers

@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/log-exports",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_log_export_enforcements\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/log-exports",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organisation_log_export_enforcements\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/enforcements/log-exports",
+      "body": "{\"denied_fields\":[\"request\",\"response\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"denied_fields\":[\"response\",\"request\"],\"object\":\"organisation_log_export_enforcements\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/organisation/enforcements/log-exports",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"denied_fields\":[\"response\",\"request\"],\"object\":\"organisation_log_export_enforcements\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/admin/organisation/enforcements/log-exports",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"denied_fields\":[\"response\",\"request\"],\"object\":\"organisation_log_export_enforcements\"}\n"
+    }
+  ]
+}
