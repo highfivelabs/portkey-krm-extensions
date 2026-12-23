@@ -32,6 +32,15 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 			`{"workspace_id":"` + id1 + `","targets":[{"type":"mcp_server","server_id":"` + id2 + `","tools":["x"]}]}`, ""},
 		{"policy by another ID", "AccessPolicy", `{"targets":[{"type":"mcp_server","server_id":"` + id1 + `"}]}`,
 			`{"targets":[{"type":"mcp_server","server_id":"` + id2 + `"}]}`, "targets[0].server_id"},
+		{"policy by slugs in another order", "AccessPolicy",
+			`{"targets":[{"type":"mcp_server","server_id":"github","tools":["a","b"]},{"type":"mcp_server","server_id":"jira","tools":"ALL"},{"type":"provider","provider_id":"openai"}]}`,
+			`{"targets":[{"type":"provider","provider_id":"` + id1 + `","models":"ALL"},{"type":"mcp_server","server_id":"` + id2 + `","tools":"ALL"},{"type":"mcp_server","server_id":"` + id1 + `","tools":["b","a"]}]}`, ""},
+		{"policy by ID with its tools in another order", "AccessPolicy",
+			`{"targets":[{"type":"mcp_server","server_id":"` + id1 + `","tools":["a","b"]}]}`,
+			`{"targets":[{"type":"mcp_server","server_id":"` + id1 + `","tools":["b","a"]}]}`, ""},
+		{"policy's tools changed elsewhere", "AccessPolicy", `{"targets":[{"type":"mcp_server","server_id":"github","tools":["a"]}]}`,
+			`{"targets":[{"type":"mcp_server","server_id":"` + id1 + `","tools":["b"]}]}`, "targets"},
+		{"label by slug", "Label", `{"workspace_id":"ws-a"}`, `{"workspace_id":"` + id1 + `"}`, ""},
 		{"server by slugs", "McpServer", `{"workspace_id":"ws-a","mcp_integration_id":"github"}`,
 			`{"workspace_id":"` + id1 + `","mcp_integration_id":"` + id2 + `"}`, ""},
 		{"server of another workspace", "McpServer", `{"workspace_id":"ws-a"}`, `{"workspace_id":"ws-b"}`, "workspace_id"},
@@ -41,6 +50,8 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 		{"mapped subs and workspaces", "GatewayDeployment",
 			`{"auth_settings":{"workspaces_allowed":["a"],"jwt_subs_allowed":["s"],"jwt_sub_workspace_mapping":{"t":"b"}}}`,
 			`{"auth_settings":{"workspaces_allowed":["a","b"],"jwt_subs_allowed":["s","t"],"jwt_sub_workspace_mapping":{"t":"b"}}}`, ""},
+		{"mapping the spec dropped", "GatewayDeployment", `{"auth_settings":{"jwt_sub_workspace_mapping":{"s":"a"}}}`,
+			`{"auth_settings":{"jwt_sub_workspace_mapping":{"s":"a","t":"b"}}}`, "auth_settings.jwt_sub_workspace_mapping"},
 		{"workspace added elsewhere", "GatewayDeployment", `{"auth_settings":{"workspaces_allowed":["a"]}}`,
 			`{"auth_settings":{"workspaces_allowed":["a","c"]}}`, "auth_settings.workspaces_allowed"},
 
@@ -48,6 +59,10 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 			`[{"mcp_server_id":"` + id1 + `","run_on":["input","output"],"capability_ids":[]},{"mcp_server_id":"` + id2 + `","run_on":["input","output"],"capability_ids":["c"]}]`, ""},
 		{"guardrail on a server the spec does not name", "GuardrailMcpServers", `{"mcp_servers":{"` + id1 + `":{}}}`,
 			`[{"mcp_server_id":"` + id1 + `"},{"mcp_server_id":"` + id2 + `"}]`, "mcp_servers"},
+		{"guardrail narrowed to one stage", "GuardrailMcpServers", `{"mcp_servers":{"` + id1 + `":{}}}`,
+			`[{"mcp_server_id":"` + id1 + `","run_on":["input"],"capability_ids":[]}]`, "mcp_servers." + id1},
+		{"guardrail narrowed to one tool", "GuardrailMcpServers", `{"mcp_servers":{"` + id1 + `":{}}}`,
+			`[{"mcp_server_id":"` + id1 + `","run_on":["input","output"],"capability_ids":["c"]}]`, "mcp_servers." + id1},
 		{"guardrail taken off", "GuardrailMcpServers", `{"mcp_servers":{"` + id1 + `":{}}}`, `[]`, "mcp_servers." + id1},
 		{"guardrail on none", "GuardrailMcpServers", `{"mcp_servers":{}}`, `[]`, ""},
 
@@ -69,7 +84,8 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 			spec := decode(t, c.spec)
 			got, _ := call(t, c.kind, spec, http.MethodGet, c.answer)
 			k := kindOf(t, c.kind)
-			if drift := reconciler.Drift(spec, got, k.IsWriteOnly); drift != c.drift {
+			drift := reconciler.Drift(spec, reconciler.Normalize(k, spec, got), k.IsWriteOnly)
+			if drift != c.drift && !(c.drift == "targets" && strings.HasPrefix(drift, "targets")) {
 				t.Errorf("drift %q, want %q, in %v", drift, c.drift, got)
 			}
 		})
@@ -83,6 +99,13 @@ func TestDeploymentUpdateRemovesWhatTheSpecDropped(t *testing.T) {
 	_, sent := call(t, "GatewayDeployment",
 		decode(t, `{"auth_settings":{"workspaces_allowed":["a"],"jwt_subs_allowed":[],"jwt_sub_workspace_mapping":{"t":"m"}}}`), http.MethodPut, now)
 	want := decode(t, `{"auth_settings":{"workspaces_allowed":["a"],"remove_workspaces_allowed":["b"],"jwt_subs_allowed":[],"remove_subs_allowed":["s"],"jwt_sub_workspace_mapping":{"t":"m"}}}`)
+	if !reflect.DeepEqual(sent, want) {
+		t.Errorf("sent %v, want %v", sent, want)
+	}
+	// A mapping's own subs and workspaces go with it, and no others.
+	_, sent = call(t, "GatewayDeployment", decode(t, `{"auth_settings":{"jwt_sub_workspace_mapping":{"alice":"a"}}}`), http.MethodPut,
+		`{"auth_settings":{"workspaces_allowed":["a","b","x"],"jwt_subs_allowed":["alice","bob","y"],"jwt_sub_workspace_mapping":{"alice":"a","bob":"b"}}}`)
+	want = decode(t, `{"auth_settings":{"jwt_sub_workspace_mapping":{"alice":"a"},"remove_workspaces_allowed":["b"],"remove_subs_allowed":["bob"]}}`)
 	if !reflect.DeepEqual(sent, want) {
 		t.Errorf("sent %v, want %v", sent, want)
 	}
