@@ -87,7 +87,7 @@ spec:
                     type: object
                     additionalProperties:
                       type: string
-                    description: The whole mapping. A sub taken out of it is no longer allowed, nor is its workspace, unless something else in the spec allows them.
+                    description: The whole mapping. A sub taken out of it is no longer allowed, nor is its workspace, unless something else in the spec allows them. Before the last one goes, set workspaces_allowed and jwt_subs_allowed, because an empty list may allow all.
               tags:
                 nullable: true
                 type: object

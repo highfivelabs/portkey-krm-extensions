@@ -253,7 +253,7 @@ describe:
   GatewayDeployment:
     spec.auth_settings.workspaces_allowed: The whole list; an empty one lets the deployment serve every workspace.
     spec.auth_settings.jwt_subs_allowed: The whole list. Subs in jwt_sub_workspace_mapping are allowed too, and need not be here.
-    spec.auth_settings.jwt_sub_workspace_mapping: The whole mapping. A sub taken out of it is no longer allowed, nor is its workspace, unless something else in the spec allows them.
+    spec.auth_settings.jwt_sub_workspace_mapping: The whole mapping. A sub taken out of it is no longer allowed, nor is its workspace, unless something else in the spec allows them. Before the last one goes, set workspaces_allowed and jwt_subs_allowed, because an empty list may allow all.
     spec.is_default: One deployment is always the default. To change it, set this on the new one instead of unsetting it here.
   GuardrailMcpServers:
     spec.mcp_servers: By MCP server ID, and the whole set. A server that is not here loses this guardrail. The guardrail's target has to be mcp_tools.

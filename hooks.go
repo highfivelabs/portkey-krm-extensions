@@ -83,7 +83,15 @@ func keepTargetSlugs(want, got []any) {
 			}
 		}
 	}
-	pair(func(w, g map[string]any, field string) bool { return w[field] == g[field] }, false)
+	pair(func(w, g map[string]any, field string) bool {
+		if w[field] != g[field] {
+			return false
+		}
+		if models := g["models"]; w["type"] == "provider" && w["models"] == nil && models != nil && models != any("ALL") {
+			g[field] = nil // left out, models means all of them: this is not that
+		}
+		return true
+	}, false)
 	pair(func(w, g map[string]any, _ string) bool {
 		return sameSet(w["tools"], g["tools"]) && sameSet(cmp.Or[any](w["models"], "ALL"), cmp.Or[any](g["models"], "ALL"))
 	}, true)
@@ -172,6 +180,12 @@ func gatewayDeployment(_ context.Context, api *rest.Client, _ *descriptor.Kind, 
 					gone = extra(now, field)
 				} else if mapSet {
 					gone = stale(now, field)
+				}
+				if _, set := want[field]; !set && len(gone) > 0 && len(gone) == len(list(now[field])) && len(mapped[field]) == 0 {
+					// An empty workspace list lets in every workspace, and what an
+					// empty sub list does Portkey does not say: that is for the
+					// spec to ask for, not what is left when a mapping goes.
+					return fmt.Errorf("taking the last entries out of spec.auth_settings.jwt_sub_workspace_mapping would empty %s, and an empty list may allow all: set spec.auth_settings.%s to what should stay allowed, or to [] to empty it", field, field)
 				}
 				if len(gone) > 0 {
 					settings[remove] = gone
