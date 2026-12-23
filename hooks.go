@@ -317,7 +317,7 @@ func pagedEntries(field string, keys ...string) reconciler.Hook {
 				query := url.Values{"page": {strconv.Itoa(page)}, "page_size": {"500"}}
 				next, err := api.Do(asIs(ctx), http.MethodGet, path+"?"+query.Encode(), nil)
 				if err != nil {
-					return fmt.Errorf("page %d: %v", page, err) // not %w: a page that is not found is not an object that is gone
+					return fmt.Errorf("page %d: %v", page, err) //nolint:errorlint // not %w: a page that is not found is not an object that is gone
 				}
 				now, _ = next.(map[string]any)
 				if len(list(now["data"])) == 0 {

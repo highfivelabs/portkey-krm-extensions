@@ -89,7 +89,7 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 			got, _ := call(t, c.kind, spec, http.MethodGet, c.answer)
 			k := kindOf(t, c.kind)
 			drift := reconciler.Drift(spec, reconciler.Normalize(k, spec, got), k.IsWriteOnly)
-			if drift != c.drift && !(c.drift == "targets" && strings.HasPrefix(drift, "targets")) {
+			if drift != c.drift && (c.drift != "targets" || !strings.HasPrefix(drift, "targets")) {
 				t.Errorf("drift %q, want %q, in %v", drift, c.drift, got)
 			}
 		})
