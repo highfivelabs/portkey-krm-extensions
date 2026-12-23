@@ -38,6 +38,10 @@ func TestReadsCompareInTheSpecsShape(t *testing.T) {
 		{"policy by ID with its tools in another order", "AccessPolicy",
 			`{"targets":[{"type":"mcp_server","server_id":"` + id1 + `","tools":["a","b"]}]}`,
 			`{"targets":[{"type":"mcp_server","server_id":"` + id1 + `","tools":["b","a"]}]}`, ""},
+		{"policy on every model", "AccessPolicy", `{"targets":[{"type":"provider","provider_id":"` + id1 + `"}]}`,
+			`{"targets":[{"type":"provider","provider_id":"` + id1 + `","models":"ALL"}]}`, ""},
+		{"policy narrowed to one model", "AccessPolicy", `{"targets":[{"type":"provider","provider_id":"` + id1 + `"}]}`,
+			`{"targets":[{"type":"provider","provider_id":"` + id1 + `","models":["m"]}]}`, "targets"},
 		{"policy's tools changed elsewhere", "AccessPolicy", `{"targets":[{"type":"mcp_server","server_id":"github","tools":["a"]}]}`,
 			`{"targets":[{"type":"mcp_server","server_id":"` + id1 + `","tools":["b"]}]}`, "targets"},
 		{"label by slug", "Label", `{"workspace_id":"ws-a"}`, `{"workspace_id":"` + id1 + `"}`, ""},
@@ -112,6 +116,36 @@ func TestDeploymentUpdateRemovesWhatTheSpecDropped(t *testing.T) {
 	_, sent = call(t, "GatewayDeployment", decode(t, `{"name":"n"}`), http.MethodPut, now)
 	if len(sent) != 1 {
 		t.Errorf("a deployment whose spec names no list sent %v", sent)
+	}
+}
+
+// An empty list may allow everyone: revoking the last mapped sub must not come to
+// that unless the spec says so.
+func TestLastMappingDoesNotOpenTheDeployment(t *testing.T) {
+	const now = `{"auth_settings":{"workspaces_allowed":["b"],"jwt_subs_allowed":["bob"],"jwt_sub_workspace_mapping":{"bob":"b"}}}`
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			t.Errorf("sent a %s", r.Method)
+		}
+		_, _ = io.WriteString(w, now)
+	}))
+	defer srv.Close()
+	api := rest.New(Vendor, srv.URL, map[string]string{"apiKey": "k"})
+	spec := decode(t, `{"auth_settings":{"jwt_sub_workspace_mapping":{}}}`)
+	if err := gatewayDeployment(t.Context(), api, nil, nil, spec); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := api.Do(t.Context(), http.MethodGet, "/object", nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := api.Do(t.Context(), http.MethodPut, "/object", spec); err == nil || !strings.Contains(err.Error(), "an empty list may allow all") {
+		t.Errorf("error %v, want one that says what an empty list does", err)
+	}
+
+	_, sent := call(t, "GatewayDeployment", decode(t, `{"auth_settings":{"workspaces_allowed":[],"jwt_subs_allowed":[],"jwt_sub_workspace_mapping":{}}}`), http.MethodPut, now)
+	want := decode(t, `{"auth_settings":{"workspaces_allowed":[],"remove_workspaces_allowed":["b"],"jwt_subs_allowed":[],"remove_subs_allowed":["bob"],"jwt_sub_workspace_mapping":{}}}`)
+	if !reflect.DeepEqual(sent, want) {
+		t.Errorf("sent %v, want %v", sent, want)
 	}
 }
 
