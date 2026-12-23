@@ -1,0 +1,95 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/user-access?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/user-access?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/example-mcpServerId/user-access",
+      "body": "{\"default_user_access\":\"deny\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"deny\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/user-access?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"deny\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/user-access?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"deny\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/example-mcpServerId/user-access",
+      "body": "{\"default_user_access\":\"changed-default_user_access\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"changed-default_user_access\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/user-access?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"changed-default_user_access\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/example-mcpServerId/user-access",
+      "body": "{\"default_user_access\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"hfl-live-drift\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/user-access?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"hfl-live-drift\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/example-mcpServerId/user-access",
+      "body": "{\"default_user_access\":\"changed-default_user_access\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"changed-default_user_access\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/user-access?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"changed-default_user_access\",\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/example-mcpServerId/user-access",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[],\"default_user_access\":\"changed-default_user_access\",\"has_more\":true,\"total\":1}\n"
+    }
+  ]
+}

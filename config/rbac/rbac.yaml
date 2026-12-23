@@ -16,10 +16,14 @@ metadata:
   name: portkey-krm-extensions-manager
 rules:
 - apiGroups:
+  - access.portkey.hfl.dev
   - api.portkey.hfl.dev
   - config.portkey.hfl.dev
+  - egress.portkey.hfl.dev
+  - gateway.portkey.hfl.dev
   - guardrail.portkey.hfl.dev
   - integration.portkey.hfl.dev
+  - label.portkey.hfl.dev
   - mcp.portkey.hfl.dev
   - organisation.portkey.hfl.dev
   - prompt.portkey.hfl.dev
@@ -29,27 +33,39 @@ rules:
   - secret.portkey.hfl.dev
   - usage.portkey.hfl.dev
   - user.portkey.hfl.dev
+  - virtual.portkey.hfl.dev
   - workspace.portkey.hfl.dev
   resources:
+  - accesspolicies
   - apikeys
   - configs
+  - egressallowlistentries
+  - gatewaydeployments
+  - guardrailmcpserverses
   - guardrails
   - integrationmodelaccesses
   - integrations
   - integrationworkspaceaccesses
+  - labels
   - mcpintegrationcapabilitieses
   - mcpintegrations
   - mcpintegrationworkspaceaccesses
+  - mcpservercapabilitieses
+  - mcpservers
+  - mcpserveruseraccesses
   - organisationdefaultses
   - promptcollections
   - promptpartials
   - prompts
+  - promptversionlabels
   - providers
   - ratelimitspolicies
   - scimworkspacemappings
   - secretreferences
   - usagelimitspolicies
   - userinvites
+  - users
+  - virtualkeys
   - workspacedefaultses
   - workspacemembers
   - workspaces
@@ -61,10 +77,14 @@ rules:
   - update
   - patch
 - apiGroups:
+  - access.portkey.hfl.dev
   - api.portkey.hfl.dev
   - config.portkey.hfl.dev
+  - egress.portkey.hfl.dev
+  - gateway.portkey.hfl.dev
   - guardrail.portkey.hfl.dev
   - integration.portkey.hfl.dev
+  - label.portkey.hfl.dev
   - mcp.portkey.hfl.dev
   - organisation.portkey.hfl.dev
   - prompt.portkey.hfl.dev
@@ -74,27 +94,39 @@ rules:
   - secret.portkey.hfl.dev
   - usage.portkey.hfl.dev
   - user.portkey.hfl.dev
+  - virtual.portkey.hfl.dev
   - workspace.portkey.hfl.dev
   resources:
+  - accesspolicies/status
   - apikeys/status
   - configs/status
+  - egressallowlistentries/status
+  - gatewaydeployments/status
+  - guardrailmcpserverses/status
   - guardrails/status
   - integrationmodelaccesses/status
   - integrations/status
   - integrationworkspaceaccesses/status
+  - labels/status
   - mcpintegrationcapabilitieses/status
   - mcpintegrations/status
   - mcpintegrationworkspaceaccesses/status
+  - mcpservercapabilitieses/status
+  - mcpservers/status
+  - mcpserveruseraccesses/status
   - organisationdefaultses/status
   - promptcollections/status
   - promptpartials/status
   - prompts/status
+  - promptversionlabels/status
   - providers/status
   - ratelimitspolicies/status
   - scimworkspacemappings/status
   - secretreferences/status
   - usagelimitspolicies/status
   - userinvites/status
+  - users/status
+  - virtualkeys/status
   - workspacedefaultses/status
   - workspacemembers/status
   - workspaces/status
@@ -104,10 +136,14 @@ rules:
   - update
   - patch
 - apiGroups:
+  - access.portkey.hfl.dev
   - api.portkey.hfl.dev
   - config.portkey.hfl.dev
+  - egress.portkey.hfl.dev
+  - gateway.portkey.hfl.dev
   - guardrail.portkey.hfl.dev
   - integration.portkey.hfl.dev
+  - label.portkey.hfl.dev
   - mcp.portkey.hfl.dev
   - organisation.portkey.hfl.dev
   - prompt.portkey.hfl.dev
@@ -117,27 +153,39 @@ rules:
   - secret.portkey.hfl.dev
   - usage.portkey.hfl.dev
   - user.portkey.hfl.dev
+  - virtual.portkey.hfl.dev
   - workspace.portkey.hfl.dev
   resources:
+  - accesspolicies/finalizers
   - apikeys/finalizers
   - configs/finalizers
+  - egressallowlistentries/finalizers
+  - gatewaydeployments/finalizers
+  - guardrailmcpserverses/finalizers
   - guardrails/finalizers
   - integrationmodelaccesses/finalizers
   - integrations/finalizers
   - integrationworkspaceaccesses/finalizers
+  - labels/finalizers
   - mcpintegrationcapabilitieses/finalizers
   - mcpintegrations/finalizers
   - mcpintegrationworkspaceaccesses/finalizers
+  - mcpservercapabilitieses/finalizers
+  - mcpservers/finalizers
+  - mcpserveruseraccesses/finalizers
   - organisationdefaultses/finalizers
   - promptcollections/finalizers
   - promptpartials/finalizers
   - prompts/finalizers
+  - promptversionlabels/finalizers
   - providers/finalizers
   - ratelimitspolicies/finalizers
   - scimworkspacemappings/finalizers
   - secretreferences/finalizers
   - usagelimitspolicies/finalizers
   - userinvites/finalizers
+  - users/finalizers
+  - virtualkeys/finalizers
   - workspacedefaultses/finalizers
   - workspacemembers/finalizers
   - workspaces/finalizers

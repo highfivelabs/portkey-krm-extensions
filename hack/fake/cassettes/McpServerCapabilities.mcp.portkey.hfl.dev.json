@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/capabilities?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/capabilities?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/example-mcpServerId/capabilities",
+      "body": "{\"capabilities\":[{\"enabled\":false,\"name\":\"create_issue\",\"type\":\"tool\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capabilities\":[{\"enabled\":false,\"name\":\"create_issue\",\"type\":\"tool\"}],\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/example-mcpServerId/capabilities?page_size=500",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capabilities\":[{\"enabled\":false,\"name\":\"create_issue\",\"type\":\"tool\"}],\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/example-mcpServerId/capabilities",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capabilities\":[{\"enabled\":false,\"name\":\"create_issue\",\"type\":\"tool\"}],\"counts\":{},\"data\":[],\"has_more\":true,\"total\":1}\n"
+    }
+  ]
+}

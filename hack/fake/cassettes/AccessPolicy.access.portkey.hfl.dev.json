@@ -1,0 +1,92 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/policies/access",
+      "body": "{\"name\":\"GitHub tools\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"workspace_id\":\"ws-example\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"GitHub tools\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000016\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/policies/access/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"GitHub tools\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000016\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/policies/access/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"GitHub tools\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000016\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/policies/access/270000015",
+      "body": "{\"name\":\"changed-name\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000016\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000017\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/policies/access/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000017\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/policies/access/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000017\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/policies/access/270000015",
+      "body": "{\"name\":\"hfl-live-drift\",\"version\":\"270000017\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"hfl-live-drift\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000018\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/policies/access/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"hfl-live-drift\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000018\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/policies/access/270000015",
+      "body": "{\"name\":\"changed-name\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000018\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000019\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/policies/access/270000015",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":\"example-created-by\",\"id\":270000015,\"last_updated_at\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"object\":\"access\",\"organisation_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"active\",\"subjects\":[{\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"type\":\"group\"}],\"targets\":[{\"server_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"tools\":[\"list_issues\"],\"type\":\"mcp_server\"}],\"version\":\"270000019\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/policies/access/270000015",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/policies/access/270000015",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
