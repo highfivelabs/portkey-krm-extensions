@@ -1,0 +1,50 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/guardrails/example-guardrailId/mcp-servers",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capability_ids\":[],\"guardrail_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_server_id\":\"00000000-0000-0000-0000-000000000000\",\"run_on\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/example-guardrailId/mcp-servers",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capability_ids\":[],\"guardrail_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_server_id\":\"00000000-0000-0000-0000-000000000000\",\"run_on\":[]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/example-guardrailId/mcp-servers",
+      "body": "{\"mcp_servers\":{\"550e8400-e29b-41d4-a716-446655440001\":{\"run_on\":[\"input\"]}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capability_ids\":[],\"guardrail_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_server_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_servers\":{\"550e8400-e29b-41d4-a716-446655440001\":{\"run_on\":[\"input\"]}},\"run_on\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/example-guardrailId/mcp-servers",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capability_ids\":[],\"guardrail_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_server_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_servers\":{\"550e8400-e29b-41d4-a716-446655440001\":{\"run_on\":[\"input\"]}},\"run_on\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/example-guardrailId/mcp-servers",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capability_ids\":[],\"guardrail_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_server_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_servers\":{\"550e8400-e29b-41d4-a716-446655440001\":{\"run_on\":[\"input\"]}},\"run_on\":[]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/example-guardrailId/mcp-servers",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"capability_ids\":[],\"guardrail_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_server_id\":\"00000000-0000-0000-0000-000000000000\",\"mcp_servers\":{\"550e8400-e29b-41d4-a716-446655440001\":{\"run_on\":[\"input\"]}},\"run_on\":[]}\n"
+    }
+  ]
+}

@@ -6,12 +6,14 @@ workspaces, their members and default guardrails; user invites and SCIM
 group mappings; API keys; integrations, the workspaces that may use them
 and the providers made from them; configs, guardrails, rate-limit and
 usage-limit policies, prompt collections and secret references; MCP
-integrations, their capabilities and workspace access. Portkey publishes no
-Kubernetes operator.
+integrations, their capabilities and workspace access. It also has kinds for
+what the provider does not manage: MCP servers and who may use them, access
+policies, self-hosted gateways, labels, users and virtual keys. Portkey
+publishes no Kubernetes operator.
 
-By the numbers: `portkey-ai/portkey` 0.4.0 has 23 resources. This repository
-adds **18 kinds** standing in for **18 of 23 (78%)** of them. The other 5 are
-in "Not covered" below.
+By the numbers: `portkey-ai/portkey` 0.4.0 has 23 resources. Of this
+repository's **34 kinds**, 23 stand in for all 23 of them; the other 11 are for
+API resources it has no type for. `docs/coverage` counts the whole API.
 
 **Readiness:** every kind is `fake`: proven against the fake API built from
 `types.yaml` (`TestEveryKindOnFake`, and the rehearsal cassettes in
@@ -25,7 +27,8 @@ The kinds are generated from Portkey's OpenAPI spec
 a commit in `hack/gen/vendor.yaml`) by
 [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator, which keeps the API resources that stand in for a Terraform
-resource (`hack/gen/terraform-gaps.json`) and writes:
+resource (`hack/gen/terraform-gaps.json`) and those `vendor.yaml`'s
+`apiKinds` names, and writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -45,7 +48,9 @@ access list, credentials a read answers masked). `hack/gen/kinds/` holds the
 kinds the generator can't pair from the spec: `WorkspaceMember` (added in a
 list and answered with nothing), `ScimWorkspaceMapping` (found in a list)
 and `WorkspaceDefaults` (part of the workspace's own update). Each kind's
-calls were checked against the ones the provider makes.
+calls were checked against the ones the provider makes. `hooks.go` puts what
+Portkey answers in another shape than it takes in the spec's shape, so that
+the two can be compared.
 
 One generic manager (`cmd/manager`) runs every kind on krm-rest-runtime's
 reconciler: it creates the resource, reads it back every 10 minutes and puts
@@ -114,6 +119,38 @@ spec:
 ```
 
 The kinds and their calls are in `zz_generated.report.md`.
+
+## MCP servers, access and gateways
+
+These have no Terraform type.
+
+| Kind (`<group>.portkey.hfl.dev/v1alpha1`) | What it manages |
+| --- | --- |
+| `mcp` `McpServer` | A workspace's own instance of an `McpIntegration` |
+| `mcp` `McpServerCapabilities` | Which of a server's tools, prompts and resources are on |
+| `mcp` `McpServerUserAccess` | Who may use a server |
+| `access` `AccessPolicy` | Which users, groups and agents may use which servers and providers |
+| `guardrail` `GuardrailMcpServers` | The MCP servers a guardrail runs on |
+| `gateway` `GatewayDeployment` | A self-hosted gateway, registered with the control plane |
+| `egress` `EgressAllowlistEntry` | A domain requests may go to |
+| `label` `Label`, `prompt` `PromptVersionLabel` | A label, and the one a prompt's version has |
+| `user` `User` | The role of someone in the organisation |
+| `virtual` `VirtualKey` | A provider's key, stored in Portkey |
+
+**Keys shown once.** A `GatewayDeployment` must name a Secret in
+`spec.writeSecretRef`: Portkey answers the gateway's token only when it makes
+the deployment, with the registry credentials if the organisation has them.
+
+**Whole lists.** `GuardrailMcpServers`, and a deployment's
+`workspaces_allowed` and `jwt_subs_allowed`, are the whole list: what is not in
+the spec is taken off. Emptying `workspaces_allowed` lets a deployment serve
+every workspace. `McpServerCapabilities` and `McpServerUserAccess` change only
+the entries they name, and leave them as they are when the object is deleted.
+
+**Deleting.** A `User` is a person's place in the organisation, a
+`GatewayDeployment` is what its gateway gets its configuration from, and a
+`VirtualKey` holds a key Portkey never shows again. Each is deleted at Portkey
+only if the object carries `krm.hfl.dev/deletion-policy: delete`.
 
 ## Not covered
 

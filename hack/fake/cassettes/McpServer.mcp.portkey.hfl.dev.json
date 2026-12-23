@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/mcp-servers",
+      "body": "{\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"GitHub\",\"workspace_id\":\"ws-example\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"GitHub\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/270000023",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"GitHub\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/270000023",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"GitHub\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/270000023",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"changed-name\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/270000023",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"changed-name\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/270000023",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"hfl-live-drift\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/270000023",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"hfl-live-drift\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/270000023",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"changed-name\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/270000023",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":\"2000-01-01T00:00:00Z\",\"id\":270000023,\"mcp_integration_details\":{},\"mcp_integration_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"name\":\"changed-name\",\"status\":\"example-status\",\"workspace_id\":\"ws-example\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/mcp-servers/270000023",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/270000023",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

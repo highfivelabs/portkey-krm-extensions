@@ -19,6 +19,47 @@ specs:
 - file: specs/portkey.yaml
   url: https://raw.githubusercontent.com/Portkey-AI/openapi/1ae9c36ce2eff054d4911857cc923bf25ae458c2/openapi.yaml
 overrides:
+  # API resources Terraform has no type for.
+  apiKinds:
+    /admin/users/{userId}: User
+    /deployments/{deploymentId}: GatewayDeployment
+    /egress-allowlist/{egressAllowlistId}: EgressAllowlistEntry
+    /guardrails/{guardrailId}/mcp-servers: GuardrailMcpServers
+    /labels/{labelId}: Label
+    /mcp-servers/{mcpServerId}: McpServer
+    /mcp-servers/{mcpServerId}/capabilities: McpServerCapabilities
+    /mcp-servers/{mcpServerId}/user-access: McpServerUserAccess
+    /policies/access/{accessPolicyId}: AccessPolicy
+    /prompts/{promptId}/versions/{versionId}: PromptVersionLabel
+    /virtual-keys/{slug}: VirtualKey
+  apiSamples:
+    /admin/users/{userId}: {role: member}
+    /deployments/{deploymentId}: {name: prod-gateway, type: production, auth_settings: {gateway_base_url: 'https://gateway.example.com'}, writeSecretRef: {name: prod-gateway-auth}}
+    /egress-allowlist/{egressAllowlistId}: {domain: api.example.com}
+    /guardrails/{guardrailId}/mcp-servers: {mcp_servers: {550e8400-e29b-41d4-a716-446655440001: {run_on: [input]}}}
+    /labels/{labelId}: {name: production, workspace_id: ws-example}
+    /mcp-servers/{mcpServerId}: {name: GitHub, mcp_integration_id: 550e8400-e29b-41d4-a716-446655440002, workspace_id: ws-example}
+    /mcp-servers/{mcpServerId}/capabilities: {capabilities: [{name: create_issue, type: tool, enabled: false}]}
+    /mcp-servers/{mcpServerId}/user-access: {default_user_access: deny}
+    /policies/access/{accessPolicyId}: {name: GitHub tools, workspace_id: ws-example, subjects: [{type: group, id: 550e8400-e29b-41d4-a716-446655440003}], targets: [{type: mcp_server, server_id: 550e8400-e29b-41d4-a716-446655440001, tools: [list_issues]}]}
+    /prompts/{promptId}/versions/{versionId}: {label_id: 550e8400-e29b-41d4-a716-446655440004}
+    /virtual-keys/{slug}: {name: openai, provider: openai, key: example-key, workspace_id: ws-example}
+  # Which organisation, the Admin API key says.
+  dropFields:
+    /deployments/{deploymentId}: [organisation_id]
+    /labels/{labelId}: [organisation_id]
+  # What Portkey answers once has to have somewhere to go.
+  validations:
+    /deployments/{deploymentId}:
+    - rule: has(self.writeSecretRef)
+      message: spec.writeSecretRef is required, because Portkey shows the gateway's token only once
+  protect:
+    /admin/users/{userId}: Deleting it removes the person from the organisation.
+    /deployments/{deploymentId}: Deleting it archives the deployment, and its gateway loses its configuration.
+    /virtual-keys/{slug}: Deleting the key stops every request that names it, and its provider key is not kept.
+  compare:
+    /deployments/{deploymentId}: {auth_settings.workspaces_allowed: unordered, auth_settings.jwt_subs_allowed: unordered}
+    /policies/access/{accessPolicyId}: {subjects: unordered, targets: unordered}
   # Portkey's spec is OpenAI's plus its own control plane. Only the control
   # plane (the Admin API) holds resources a kind stands for; the gateway's
   # inference and data-plane paths, analytics and logs are left out.
@@ -66,6 +107,11 @@ overrides:
     # An integration's {slug} beside a model's own slug field.
     /integrations/{slug}/models: {slug: integrationId}
     /mcp-integrations/{mcpIntegrationId}/capabilities: {mcpIntegrationId: mcpIntegrationID}
+    /admin/users/{userId}: {userId: userID}
+    /guardrails/{guardrailId}/mcp-servers: {guardrailId: guardrailID}
+    /mcp-servers/{mcpServerId}/capabilities: {mcpServerId: mcpServerID}
+    /mcp-servers/{mcpServerId}/user-access: {mcpServerId: mcpServerID}
+    /prompts/{promptId}/versions/{versionId}: {promptId: promptID, versionId: versionID}
   # A provider lives in a workspace, which every call names.
   extraFields:
     # A config without a name and a config is refused (the spec marks
@@ -78,6 +124,7 @@ overrides:
   # A provider's workspace is named in each call's query, never in an update.
   createOnly:
     /providers/{slug}: [workspace_id]
+    /virtual-keys/{slug}: [provider, apiVersion, resourceName, deploymentName, workspace_id, rate_limits, expires_at]
   # A config is read by the slug its create answers. The spec's read answers
   # only the config, in data; the API answers the config's fields at the top
   # (portkey_config reads them there), its name among them. The config itself
@@ -86,14 +133,23 @@ overrides:
     /configs/{slug}: slug
   readable:
     /configs/{slug}: [name]
+    # Read in another shape, which hooks.go puts in the spec's.
+    /guardrails/{guardrailId}/mcp-servers: [mcp_servers]
+    /mcp-servers/{mcpServerId}/capabilities: [capabilities]
+    /mcp-servers/{mcpServerId}/user-access: [user_access]
+    /prompts/{promptId}/versions/{versionId}: [label_id]
   # A workspace is deleted only with its name in the body, as a confirmation:
   # the delete reads it first and sends the name the API has.
   carry:
     /admin/workspaces/{workspaceId}: {delete: [name]}
+    # An access policy is updated only at the version last read.
+    /policies/access/{accessPolicyId}: {update: [version]}
   # A provider (an AI provider in a workspace) is read, changed and deleted in
   # the workspace its create named.
   readQuery:
     /providers/{slug}: {workspace_id: "{workspace_id}"}
+    /mcp-servers/{mcpServerId}/capabilities: {page_size: "500"}
+    /mcp-servers/{mcpServerId}/user-access: {page_size: "500"}
   updateQuery:
     /providers/{slug}: {workspace_id: "{workspace_id}"}
   deleteQuery:
@@ -105,9 +161,11 @@ overrides:
     /integrations/{slug}: [configurations]
     /mcp-integrations/{mcpIntegrationId}: [configurations]
     /secret-references/{secretReferenceId}: [auth_config]
+    /virtual-keys/{slug}: [key, provider, apiVersion, resourceName, deploymentName, deploymentConfig, workspace_id, rate_limits, usage_limits.next_usage_reset_at]
   # Answered once, by the create.
   secretOutputs:
     /api-keys/{id}: [key]
+    /deployments/{deploymentId}: [client_auth, credentials.username, credentials.password]
   # One workspace's (or model's) entry in an integration's access lists, as
   # the provider writes them: a PUT of a one-element list changes that entry
   # alone; taking it out disables it.
@@ -155,6 +213,28 @@ overrides:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  AccessPolicy:
+    spec.subjects: Use an ID, or ANY for every user or every agent.
+    spec.targets: Name a server or provider by its ID. A slug works too, but then a target changed elsewhere to another one is not seen.
+  GatewayDeployment:
+    spec.auth_settings.workspaces_allowed: The whole list; an empty one lets the deployment serve every workspace.
+    spec.auth_settings.jwt_subs_allowed: The whole list. Subs in jwt_sub_workspace_mapping are allowed too, and need not be here.
+    spec.auth_settings.jwt_sub_workspace_mapping: The whole mapping. A sub taken out of it is no longer allowed, nor is its workspace, unless something else in the spec allows them. Before the last one goes, set workspaces_allowed and jwt_subs_allowed, because an empty list may allow all.
+    spec.is_default: One deployment is always the default. To change it, set this on the new one instead of unsetting it here.
+  GuardrailMcpServers:
+    spec.mcp_servers: By MCP server ID, and the whole set. A server that is not here loses this guardrail. The guardrail's target has to be mcp_tools.
+  McpServerCapabilities:
+    spec.capabilities: Those to turn on or off. One that is not here is left as it is.
+  McpServerUserAccess:
+    spec.default_user_access: For everyone without an entry of their own.
+    spec.user_access: Those who get an entry of their own. One that is not here is left as it is.
+  PromptVersionLabel:
+    spec.label_id: A Label's ID. Portkey has no way to take a label off a version, so deleting this object leaves it.
+  User:
+    spec.userID: Someone who is in the organisation already. UserInvite invites a person.
+  VirtualKey:
+    spec.usage_limits.next_usage_reset_at: The first reset. Portkey moves it on after each one, so it is not compared.
+    spec.key: Never read back, so a key changed elsewhere is not seen. Set it with secretRefs.
   ApiKey:
     spec.usage_limits.periodic_reset_days: Resets usage every N days, 1 to 365. Set this or periodic_reset, not both.
     spec.rotation_policy: Automatic key rotation. Needs rotation_period or next_rotation_at, not both.

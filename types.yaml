@@ -707,6 +707,410 @@ kinds:
     last_updated_at: '2024-07-30T13:27:29.000Z'
     slug: ws-test-a-174eb1
   readiness: fake
+- kind: AccessPolicy
+  group: access.portkey.hfl.dev
+  version: v1alpha1
+  plural: accesspolicies
+  shape: crud
+  create:
+    method: POST
+    path: /policies/access
+  read:
+    method: GET
+    path: /policies/access/{accessPolicyId}
+  update:
+    method: PUT
+    path: /policies/access/{accessPolicyId}
+    carry:
+    - version
+  delete:
+    method: DELETE
+    path: /policies/access/{accessPolicyId}
+  id:
+    param: accessPolicyId
+    from: id
+  createOnly:
+  - workspace_id
+  compare:
+    subjects: unordered
+    targets: unordered
+  terraform: []
+  sample:
+    name: GitHub tools
+    subjects:
+    - type: group
+      id: 550e8400-e29b-41d4-a716-446655440003
+    targets:
+    - type: mcp_server
+      server_id: 550e8400-e29b-41d4-a716-446655440001
+      tools:
+      - list_issues
+    workspace_id: ws-example
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    created_by: example-created-by
+    last_updated_at: '2000-01-01T00:00:00Z'
+    object: access
+    organisation_id: 00000000-0000-0000-0000-000000000000
+    status: active
+    version: 1
+  readiness: fake
+- kind: EgressAllowlistEntry
+  group: egress.portkey.hfl.dev
+  version: v1alpha1
+  plural: egressallowlistentries
+  shape: crud
+  create:
+    method: POST
+    path: /egress-allowlist
+  read:
+    method: GET
+    path: /egress-allowlist/{egressAllowlistId}
+  update:
+    method: PUT
+    path: /egress-allowlist/{egressAllowlistId}
+  delete:
+    method: DELETE
+    path: /egress-allowlist/{egressAllowlistId}
+  id:
+    param: egressAllowlistId
+    from: id
+  terraform: []
+  sample:
+    domain: api.example.com
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    created_by: 00000000-0000-0000-0000-000000000000
+    last_updated_at: '2000-01-01T00:00:00Z'
+    object: egress-allowlist
+    organisation_id: 00000000-0000-0000-0000-000000000000
+    status: active
+  readiness: fake
+- kind: GatewayDeployment
+  group: gateway.portkey.hfl.dev
+  version: v1alpha1
+  plural: gatewaydeployments
+  shape: crud
+  create:
+    method: POST
+    path: /deployments
+  read:
+    method: GET
+    path: /deployments/{deploymentId}
+  update:
+    method: PUT
+    path: /deployments/{deploymentId}
+  delete:
+    method: DELETE
+    path: /deployments/{deploymentId}
+  id:
+    param: deploymentId
+    from: id
+  createOnly:
+  - slug
+  protect: Deleting it archives the deployment, and its gateway loses its configuration.
+  compare:
+    auth_settings.workspaces_allowed: unordered
+    auth_settings.jwt_subs_allowed: unordered
+  terraform: []
+  sample:
+    name: prod-gateway
+    type: production
+    auth_settings:
+      gateway_base_url: https://gateway.example.com
+    writeSecretRef:
+      name: prod-gateway-auth
+  serverFields:
+    client_auth: example-client-auth
+    connection_status: healthy
+    created_at: '2000-01-01T00:00:00Z'
+    created_by: example-created-by
+    credentials: {}
+    last_resynced_at: '2000-01-01T00:00:00Z'
+    last_synced_at: '2000-01-01T00:00:00Z'
+    last_updated_at: '2000-01-01T00:00:00Z'
+    object: deployment
+    status: active
+    workspaces: []
+  secretOutputs:
+  - client_auth
+  - credentials.password
+  - credentials.username
+  readiness: fake
+- kind: GuardrailMcpServers
+  group: guardrail.portkey.hfl.dev
+  version: v1alpha1
+  plural: guardrailmcpserverses
+  shape: settings
+  read:
+    method: GET
+    path: /guardrails/{guardrailId}/mcp-servers
+  update:
+    method: PUT
+    path: /guardrails/{guardrailId}/mcp-servers
+  params:
+  - name: guardrailId
+    field: guardrailID
+  terraform: []
+  sample:
+    guardrailID: example-guardrailId
+    mcp_servers:
+      550e8400-e29b-41d4-a716-446655440001:
+        run_on:
+        - input
+  serverFields:
+    capability_ids: []
+    guardrail_id: 00000000-0000-0000-0000-000000000000
+    mcp_server_id: 00000000-0000-0000-0000-000000000000
+    run_on: []
+  readiness: fake
+- kind: Label
+  group: label.portkey.hfl.dev
+  version: v1alpha1
+  plural: labels
+  shape: crud
+  create:
+    method: POST
+    path: /labels
+  read:
+    method: GET
+    path: /labels/{labelId}
+  update:
+    method: PUT
+    path: /labels/{labelId}
+  delete:
+    method: DELETE
+    path: /labels/{labelId}
+  id:
+    param: labelId
+    from: id
+  createOnly:
+  - workspace_id
+  terraform: []
+  sample:
+    name: production
+    workspace_id: ws-example
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    is_universal: true
+    last_updated_at: '2000-01-01T00:00:00Z'
+    organisation_id: 00000000-0000-0000-0000-000000000000
+    status: example-status
+  readiness: fake
+- kind: McpServer
+  group: mcp.portkey.hfl.dev
+  version: v1alpha1
+  plural: mcpservers
+  shape: crud
+  create:
+    method: POST
+    path: /mcp-servers
+  read:
+    method: GET
+    path: /mcp-servers/{mcpServerId}
+  update:
+    method: PUT
+    path: /mcp-servers/{mcpServerId}
+  delete:
+    method: DELETE
+    path: /mcp-servers/{mcpServerId}
+  id:
+    param: mcpServerId
+    from: id
+  createOnly:
+  - mcp_integration_id
+  - slug
+  - workspace_id
+  terraform: []
+  sample:
+    name: GitHub
+    mcp_integration_id: 550e8400-e29b-41d4-a716-446655440002
+    workspace_id: ws-example
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    mcp_integration_details: {}
+    status: example-status
+  readiness: fake
+- kind: McpServerCapabilities
+  group: mcp.portkey.hfl.dev
+  version: v1alpha1
+  plural: mcpservercapabilitieses
+  shape: settings
+  read:
+    method: GET
+    path: /mcp-servers/{mcpServerId}/capabilities
+    query:
+      page_size: '500'
+  update:
+    method: PUT
+    path: /mcp-servers/{mcpServerId}/capabilities
+  params:
+  - name: mcpServerId
+    field: mcpServerID
+  terraform: []
+  sample:
+    mcpServerID: example-mcpServerId
+    capabilities:
+    - name: create_issue
+      type: tool
+      enabled: false
+  serverFields:
+    counts: {}
+    data: []
+    has_more: true
+    total: 1
+  readiness: fake
+- kind: McpServerUserAccess
+  group: mcp.portkey.hfl.dev
+  version: v1alpha1
+  plural: mcpserveruseraccesses
+  shape: settings
+  read:
+    method: GET
+    path: /mcp-servers/{mcpServerId}/user-access
+    query:
+      page_size: '500'
+  update:
+    method: PUT
+    path: /mcp-servers/{mcpServerId}/user-access
+  params:
+  - name: mcpServerId
+    field: mcpServerID
+  terraform: []
+  sample:
+    mcpServerID: example-mcpServerId
+    default_user_access: deny
+  serverFields:
+    data: []
+    has_more: true
+    total: 1
+  readiness: fake
+- kind: PromptVersionLabel
+  group: prompt.portkey.hfl.dev
+  version: v1alpha1
+  plural: promptversionlabels
+  shape: settings
+  read:
+    method: GET
+    path: /prompts/{promptId}/versions/{versionId}
+  update:
+    method: PUT
+    path: /prompts/{promptId}/versions/{versionId}
+  params:
+  - name: promptId
+    field: promptID
+  - name: versionId
+    field: versionID
+  terraform: []
+  sample:
+    promptID: example-promptId
+    versionID: example-versionId
+    label_id: 550e8400-e29b-41d4-a716-446655440004
+  serverFields:
+    collection_id: 00000000-0000-0000-0000-000000000000
+    created_at: '2000-01-01T00:00:00Z'
+    functions: []
+    is_raw_template: true
+    last_updated_at: '2000-01-01T00:00:00Z'
+    model: example-model
+    name: example-name
+    parameters: {}
+    prompt_version: 1
+    prompt_version_description: example-prompt-version-description
+    prompt_version_id: 00000000-0000-0000-0000-000000000000
+    prompt_version_label_id: 00000000-0000-0000-0000-000000000000
+    prompt_version_status: active
+    slug: example-slug
+    status: example-status
+    string: example-string
+    template_metadata: {}
+    tool_choice: {}
+    tools: []
+    virtual_key: example-virtual-key
+  readiness: fake
+- kind: User
+  group: user.portkey.hfl.dev
+  version: v1alpha1
+  plural: users
+  shape: upsert
+  read:
+    method: GET
+    path: /admin/users/{userId}
+  update:
+    method: PUT
+    path: /admin/users/{userId}
+  delete:
+    method: DELETE
+    path: /admin/users/{userId}
+  params:
+  - name: userId
+    field: userID
+  protect: Deleting it removes the person from the organisation.
+  terraform: []
+  sample:
+    userID: example-userId
+    role: member
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    email: user@example.com
+    first_name: example-first-name
+    last_name: example-last-name
+    last_updated_at: '2000-01-01T00:00:00Z'
+    object: user
+    workspace_ids: []
+  readiness: fake
+- kind: VirtualKey
+  group: virtual.portkey.hfl.dev
+  version: v1alpha1
+  plural: virtualkeys
+  shape: crud
+  create:
+    method: POST
+    path: /virtual-keys
+  read:
+    method: GET
+    path: /virtual-keys/{slug}
+  update:
+    method: PUT
+    path: /virtual-keys/{slug}
+  delete:
+    method: DELETE
+    path: /virtual-keys/{slug}
+  id:
+    param: slug
+    from: slug
+  writeOnly:
+  - apiVersion
+  - deploymentConfig
+  - deploymentName
+  - key
+  - provider
+  - rate_limits
+  - resourceName
+  - usage_limits.next_usage_reset_at
+  - workspace_id
+  createOnly:
+  - apiVersion
+  - deploymentName
+  - expires_at
+  - provider
+  - rate_limits
+  - resourceName
+  - workspace_id
+  protect: Deleting the key stops every request that names it, and its provider key is not kept.
+  terraform: []
+  sample:
+    name: openai
+    provider: openai
+    key: example-key
+    workspace_id: ws-example
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    model_config: {}
+    object: virtual-key
+    reset_usage: 0
+    status: active
+  readiness: fake
 - kind: OrganisationDefaults
   group: organisation.portkey.hfl.dev
   version: v1alpha1
