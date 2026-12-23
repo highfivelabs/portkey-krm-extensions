@@ -51,42 +51,32 @@ spec:
               name:
                 type: string
               collection_id:
-                description: UUID or slug of the collection
                 type: string
               string:
-                description: Prompt template in string format
                 type: string
               parameters:
-                description: Parameters for the prompt
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               functions:
-                description: Functions for the prompt
                 type: array
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
               tools:
-                description: Tools for the prompt
                 type: array
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
               tool_choice:
-                description: Tool Choice for the prompt
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               model:
-                description: The model to use for the prompt
                 type: string
               virtual_key:
-                description: The virtual key to use for the prompt
                 type: string
               version_description:
-                description: The description of the prompt version
                 type: string
               template_metadata:
-                description: Metadata for the prompt
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               connectionRef:

@@ -49,93 +49,36 @@ spec:
             type: object
             properties:
               name:
-                description: Policy name
                 type: string
               conditions:
-                description: Array of conditions that define which requests the policy applies to
                 type: array
                 items:
                   type: object
                   properties:
                     key:
-                      description: 'Condition key. Valid keys depend on the policy target:
-
-
-                        **LLM policies (target: llm):**
-
-                        - `api_key` - Match by API key ID
-
-                        - `virtual_key` - Match by virtual key slug
-
-                        - `provider` - Match by provider (e.g., `openai`, `anthropic`, `azure-openai`)
-
-                        - `config` - Match by config slug
-
-                        - `prompt` - Match by prompt slug
-
-                        - `model` - Match by model (supports wildcards, e.g., `@openai/gpt-4o`, `@anthropic/*`)'
                       type: string
                     value:
                       x-kubernetes-preserve-unknown-fields: true
-                      description: 'Value(s) to match. Use `"*"` for wildcard matching.
-
-                        Can be a single string or an array of strings (OR logic for arrays).
-
-                        '
                     excludes:
                       x-kubernetes-preserve-unknown-fields: true
-                      description: Value(s) to exclude from matching.
                   required:
                   - key
                   - value
               group_by:
-                description: Array of group by fields that define how usage is aggregated
                 type: array
                 items:
                   type: object
                   properties:
                     key:
-                      description: 'Group by key. Each unique combination of group_by values gets its own counter.
-
-
-                        **LLM policies (target: llm):**
-
-                        - `api_key` - Group by API key
-
-                        - `workspace_id` - Group by workspace
-
-                        - `virtual_key` - Group by virtual key
-
-                        - `provider` - Group by provider
-
-                        - `config` - Group by config
-
-                        - `prompt` - Group by prompt
-
-                        - `model` - Group by model (uses request model name)
-
-                        - `metadata.*` - Group by custom met'
                       type: string
                   required:
                   - key
               type:
-                description: Policy type
                 type: string
                 enum:
                 - requests
                 - tokens
               unit:
-                description: 'Rate unit:
-
-                  - `rpm` - Requests/Tokens per minute
-
-                  - `rph` - Requests/Tokens per hour
-
-                  - `rpd` - Requests/Tokens per day
-
-                  - `rpw` - Requests/Tokens per week
-
-                  '
                 type: string
                 enum:
                 - rpm
@@ -143,25 +86,15 @@ spec:
                 - rpd
                 - rpw
               value:
-                description: Rate limit value
                 type: number
               target:
-                description: 'The target resource for rate limiting:
-
-                  - `llm` - Apply rate limit to LLM requests (default)
-
-                  - `mcp_tools` - Apply rate limit to MCP tool calls
-
-                  '
                 type: string
                 enum:
                 - llm
                 - mcp_tools
               workspace_id:
-                description: Workspace ID or slug. Required if not using API key authentication.
                 type: string
               organisation_id:
-                description: Organization ID. Required if not using API key authentication.
                 type: string
               connectionRef:
                 type: object
