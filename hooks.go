@@ -178,7 +178,7 @@ func gatewayDeployment(_ context.Context, api *rest.Client, _ *descriptor.Kind, 
 				} else if mapSet {
 					gone = stale(now, field)
 				}
-				if _, set := want[field]; !set && len(gone) > 0 && len(gone) == len(list(now[field])) {
+				if _, set := want[field]; !set && len(gone) > 0 && len(gone) == len(list(now[field])) && len(mapped[field]) == 0 {
 					// An empty workspace list lets in every workspace, and what an
 					// empty sub list does Portkey does not say: that is for the
 					// spec to ask for, not what is left when a mapping goes.

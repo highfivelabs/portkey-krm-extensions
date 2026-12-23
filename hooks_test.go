@@ -142,6 +142,17 @@ func TestLastMappingDoesNotOpenTheDeployment(t *testing.T) {
 		t.Errorf("error %v, want one that says what an empty list does", err)
 	}
 
+	// A mapping that is replaced fills the lists again: that is sent.
+	for spec, removed := range map[string]string{
+		`{"bob":"c"}`:   `"remove_workspaces_allowed":["b"]`,
+		`{"carol":"c"}`: `"remove_workspaces_allowed":["b"],"remove_subs_allowed":["bob"]`,
+	} {
+		_, sent := call(t, "GatewayDeployment", decode(t, `{"auth_settings":{"jwt_sub_workspace_mapping":`+spec+`}}`), http.MethodPut, now)
+		if want := decode(t, `{"auth_settings":{"jwt_sub_workspace_mapping":`+spec+`,`+removed+`}}`); !reflect.DeepEqual(sent, want) {
+			t.Errorf("sent %v, want %v", sent, want)
+		}
+	}
+
 	_, sent := call(t, "GatewayDeployment", decode(t, `{"auth_settings":{"workspaces_allowed":[],"jwt_subs_allowed":[],"jwt_sub_workspace_mapping":{}}}`), http.MethodPut, now)
 	want := decode(t, `{"auth_settings":{"workspaces_allowed":[],"remove_workspaces_allowed":["b"],"jwt_subs_allowed":[],"remove_subs_allowed":["bob"],"jwt_sub_workspace_mapping":{}}}`)
 	if !reflect.DeepEqual(sent, want) {
