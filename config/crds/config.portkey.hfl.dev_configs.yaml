@@ -54,7 +54,6 @@ spec:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               workspace_id:
-                description: optional, when using organisation admin API keys
                 type: string
               connectionRef:
                 type: object

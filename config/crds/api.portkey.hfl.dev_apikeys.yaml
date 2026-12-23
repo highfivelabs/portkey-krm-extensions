@@ -59,13 +59,12 @@ spec:
               description:
                 type: string
               organisation_id:
-                description: Organisation ID. Optional when calling via an org-level API key (picked from auth context).
                 type: string
               workspace_id:
                 type: string
               user_id:
-                description: "**Required** when sub-type path parameter is 'user'. Not required when sub-type is 'service'."
                 type: string
+                description: Required when the key's sub-type is user.
               rate_limits:
                 nullable: true
                 type: array
@@ -78,7 +77,6 @@ spec:
                       - requests
                       - tokens
                     unit:
-                      description: "Rate limit unit: requests/tokens per day, hour, minute, second, or week."
                       type: string
                       enum:
                       - rpd
@@ -96,30 +94,25 @@ spec:
                 type: object
                 properties:
                   credit_limit:
-                    description: Credit Limit. Used for tracking usage
                     type: integer
                   type:
-                    description: Type of credit limit
                     type: string
                     enum:
                     - cost
                     - tokens
                   alert_threshold:
-                    description: Alert Threshold. Used for alerting when usage reaches more than this
                     type: integer
                   periodic_reset:
-                    description: Reset the usage periodically.
                     nullable: true
                     type: string
                     enum:
                     - monthly
                     - weekly
                   periodic_reset_days:
-                    description: Reset the usage counter every N days (1-365). Mutually exclusive with periodic_reset.
                     nullable: true
                     type: integer
+                    description: Resets usage every N days, 1 to 365. Set this or periodic_reset, not both.
                   next_usage_reset_at:
-                    description: ISO 8601 datetime for the next scheduled usage reset. Auto-computed from periodic_reset or periodic_reset_days if not provided.
                     nullable: true
                     type: string
               scopes:
@@ -135,35 +128,32 @@ spec:
                   config_id:
                     type: string
                   allow_config_override:
-                    description: When false, the pinned config_id cannot be overridden at request time.
                     type: boolean
               alert_emails:
                 type: array
                 items:
                   type: string
               expires_at:
-                description: ISO 8601 datetime at which this key expires. Must not exceed the org/workspace maximum TTL if configured.
                 nullable: true
                 type: string
+                description: When the key expires (ISO 8601), within any maximum lifetime the organization or workspace sets.
               rotation_policy:
-                description: Automatic key rotation configuration. Requires either rotation_period or next_rotation_at.
                 nullable: true
                 type: object
                 properties:
                   rotation_period:
-                    description: How often to automatically rotate the key.
                     nullable: true
                     type: string
                     enum:
                     - weekly
                     - monthly
                   next_rotation_at:
-                    description: Explicit datetime for the next rotation. Mutually exclusive with rotation_period.
                     nullable: true
                     type: string
                   key_transition_period_ms:
-                    description: Duration in milliseconds during which the previous key remains valid after rotation. Minimum 30 minutes (1800000). Must be less than the full rotation period.
                     type: integer
+                    description: "How long the old key keeps working after a rotation, in milliseconds: at least 1800000 (30 minutes) and shorter than the rotation period."
+                description: Automatic key rotation. Needs rotation_period or next_rotation_at, not both.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

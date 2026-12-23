@@ -56,7 +56,6 @@ spec:
                   type: object
                   properties:
                     id:
-                      description: Workspace Slug
                       type: string
                     role:
                       type: string
